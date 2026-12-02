@@ -136,6 +136,49 @@ by
   induction k with
   | zero =>
     -- ⊢ ↑0 * ε ≤ a (σ^[0] 0) - a 0
+    norm_num
+  | succ k ih =>
+    -- k : ℕ
+    -- ih : ↑k * ε ≤ a (σ^[k] 0) - a 0
+    -- ⊢ ↑(k + 1) * ε ≤ a (σ^[k + 1] 0) - a 0
+    push_cast
+    -- ⊢ (↑k + 1) * ε ≤ a (σ^[k + 1] 0) - a 0
+    set m := σ^[k] 0
+    calc (k + 1) * ε
+        = k * ε + ε :=
+            by ring
+      _ ≤ (a m - a 0) + |a (σ m) - a (τ m)| :=
+            add_le_add ih (hgap m)
+      _ = (a m - a 0) + (a (σ m) - a (τ m)) :=
+            by rw [abs_of_nonneg (sub_nonneg.mpr (ha (hσ m)))]
+      _ ≤ a (σ m) - a 0 :=
+            by linarith [ha (hτ m)]
+      _ = a (σ^[k + 1] 0) - a 0 :=
+            by rw [Function.iterate_succ_apply']
+
+-- 3ª demostración
+-- ===============
+
+public theorem exists_linear_growth
+  (ha : Monotone a)
+  (hC : ¬ IsCauchy a)
+  : ∃ (ε : X) (σ : ℕ → ℕ), 0 < ε ∧ ∀ k : ℕ, k * ε ≤ a (σ^[k] 0) - a 0 :=
+by
+  obtain ⟨ε, hε1, hε2⟩ := exists_ordered_gap_of_not_isCauchy hC
+  -- ε : X
+  -- hε1 : 0 < ε
+  -- hε2 : ∀ (N : ℕ), ∃ n ≥ N, ∃ m ≥ n, ε ≤ |a m - a n|
+  choose τ hτ σ hσ hgap using hε2
+  -- τ : ℕ → ℕ
+  -- hτ : ∀ (N : ℕ), τ N ≥ N
+  -- σ : ℕ → ℕ
+  -- hσ : ∀ (N : ℕ), σ N ≥ τ N
+  -- hgap : ∀ (N : ℕ), ε ≤ |a (σ N) - a (τ N)|
+  refine ⟨ε, σ, hε1, fun k => ?_⟩
+  -- ⊢ ↑k * ε ≤ a (σ^[k] 0) - a 0
+  induction k with
+  | zero =>
+    -- ⊢ ↑0 * ε ≤ a (σ^[0] 0) - a 0
     push_cast
     -- ⊢ 0 * ε ≤ a (σ^[0] 0) - a 0
     calc 0 * ε
@@ -166,46 +209,3 @@ by
              zero_add (a (σ m) - a 0)
        _ = a (σ^[k + 1] 0) - a 0 :=
              by rw [Function.iterate_succ_apply']
-
--- 3ª demostración
--- ===============
-
-public theorem exists_linear_growth
-  (ha : Monotone a)
-  (hC : ¬ IsCauchy a)
-  : ∃ (ε : X) (σ : ℕ → ℕ), 0 < ε ∧ ∀ k : ℕ, k * ε ≤ a (σ^[k] 0) - a 0 :=
-by
-  obtain ⟨ε, hε1, hε2⟩ := exists_ordered_gap_of_not_isCauchy hC
-  -- ε : X
-  -- hε1 : 0 < ε
-  -- hε2 : ∀ (N : ℕ), ∃ n ≥ N, ∃ m ≥ n, ε ≤ |a m - a n|
-  choose τ hτ σ hσ hgap using hε2
-  -- τ : ℕ → ℕ
-  -- hτ : ∀ (N : ℕ), τ N ≥ N
-  -- σ : ℕ → ℕ
-  -- hσ : ∀ (N : ℕ), σ N ≥ τ N
-  -- hgap : ∀ (N : ℕ), ε ≤ |a (σ N) - a (τ N)|
-  refine ⟨ε, σ, hε1, fun k => ?_⟩
-  -- ⊢ ↑k * ε ≤ a (σ^[k] 0) - a 0
-  induction k with
-  | zero =>
-    -- ⊢ ↑0 * ε ≤ a (σ^[0] 0) - a 0
-    norm_num
-  | succ k ih =>
-    -- k : ℕ
-    -- ih : ↑k * ε ≤ a (σ^[k] 0) - a 0
-    -- ⊢ ↑(k + 1) * ε ≤ a (σ^[k + 1] 0) - a 0
-    push_cast
-    -- ⊢ (↑k + 1) * ε ≤ a (σ^[k + 1] 0) - a 0
-    set m := σ^[k] 0
-    calc (k + 1) * ε
-        = k * ε + ε :=
-            by ring
-      _ ≤ (a m - a 0) + |a (σ m) - a (τ m)| :=
-            add_le_add ih (hgap m)
-      _ = (a m - a 0) + (a (σ m) - a (τ m)) :=
-            by rw [abs_of_nonneg (sub_nonneg.mpr (ha (hσ m)))]
-      _ ≤ a (σ m) - a 0 :=
-            by linarith [ha (hτ m)]
-      _ = a (σ^[k + 1] 0) - a 0 :=
-            by rw [Function.iterate_succ_apply']
