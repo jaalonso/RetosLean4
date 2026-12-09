@@ -5,7 +5,7 @@
 -- ---------------------------------------------------------------
 
 -- ---------------------------------------------------------------
--- Demostrar que kas sucesiones crecientes y acotadas superiormente
+-- Demostrar que las sucesiones crecientes y acotadas superiormente
 -- son sucesiones de Cauchy.
 -- ---------------------------------------------------------------
 
@@ -16,7 +16,8 @@
 -- reducción al absurdo: supongamos que a no es de
 -- Cauchy y lleguemos a una contradicción.
 --
--- Por estar a acotada superiormente, existe un M tal que
+-- Por estar la sucesión a acotada superiormente, existe un M ∈ X
+-- tal que
 --    ∀ n, a(n) ≤ M                                             (1)
 -- Por el lema del crecimiento lineal de los huecos de las
 -- sucesiones crecientes que no son de Cauchy (del Reto 36),

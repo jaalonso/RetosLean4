@@ -1,11 +1,11 @@
 -- Reto_37.lean
 -- Las sucesiones crecientes y acotadas superiormente son de Cauchy.
 -- José A. Alonso Jiménez <https://jaalonso.github.io>
--- Sevilla, 6-noviembre-2026
+-- Sevilla, 14-diciembre-2026
 -- ---------------------------------------------------------------
 
 -- ---------------------------------------------------------------
--- Demostrar que kas sucesiones crecientes y acotadas superiormente
+-- Demostrar que las sucesiones crecientes y acotadas superiormente
 -- son sucesiones de Cauchy.
 -- ---------------------------------------------------------------
 
@@ -16,7 +16,8 @@
 -- reducción al absurdo: supongamos que a no es de
 -- Cauchy y lleguemos a una contradicción.
 --
--- Por estar a acotada superiormente, existe un M tal que
+-- Por estar la sucesión a acotada superiormente, existe un M ∈ X
+-- tal que
 --    ∀ n, a(n) ≤ M                                             (1)
 -- Por el lema del crecimiento lineal de los huecos de las
 -- sucesiones crecientes que no son de Cauchy (del Reto 36),
@@ -52,8 +53,8 @@ def IsCauchy {X : Type*} [AddGroup X] [Lattice X] (a : ℕ → X) : Prop :=
 def SeqBddAbove {X : Type*} [LE X] (a : ℕ → X) : Prop :=
   ∃ M : X, ∀ n, a n ≤ M
 
--- Lemmas de los retos 35 y 36
--- ===========================
+-- Lemas de los retos 35 y 36
+-- ==========================
 
 lemma exists_ordered_gap_of_not_isCauchy
   {X : Type*} [CommRing X] [LinearOrder X]
