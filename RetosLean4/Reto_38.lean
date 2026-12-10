@@ -1,7 +1,7 @@
 -- Reto_38.lean
 -- Si una sucesión es de Cauchy, entonces su opuesta también lo es.
 -- José A. Alonso Jiménez <https://jaalonso.github.io>
--- Sevilla, 11-noviembre-2026
+-- Sevilla, 14-diciembre-2026
 -- ---------------------------------------------------------------
 
 -- ---------------------------------------------------------------
@@ -115,4 +115,5 @@ by
   -- hm : m ≥ N
   -- ⊢ |(-a) m - (-a) n| < ε
   rw [Pi.neg_apply, Pi.neg_apply, neg_sub_neg, abs_sub_comm]
+  -- ⊢ |a m - a n| < ε
   exact hN n hn m hm
