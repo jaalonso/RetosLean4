@@ -1,12 +1,12 @@
 -- Reto_39.lean
 -- Las sucesiones decrecientes y acotadas inferiormente son de Cauchy.
 -- José A. Alonso Jiménez <https://jaalonso.github.io>
--- Sevilla, 12-noviembre-2026
+-- Sevilla, 18-diciembre-2026
 -- ---------------------------------------------------------------
 
 -- ---------------------------------------------------------------
--- Demostrar que las sucesiones decrecientes y acotadas inferiormente
--- son sucesiones de Cauchy.
+-- Demostrar que las sucesiones decrecientes y acotadas
+-- inferiormente son sucesiones de Cauchy.
 -- ---------------------------------------------------------------
 
 -- Demostración en lenguaje natural
