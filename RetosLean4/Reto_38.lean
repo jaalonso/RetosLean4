@@ -71,7 +71,7 @@ by
 -- 2ª demostración
 -- ===============
 
-example
+public theorem isCauchy_neg
   (ha : IsCauchy a)
   : IsCauchy (-a) :=
 by
@@ -97,7 +97,7 @@ by
 -- 3ª demostración
 -- ===============
 
-public theorem isCauchy_neg
+example
   (ha : IsCauchy a)
   : IsCauchy (-a) :=
 by
