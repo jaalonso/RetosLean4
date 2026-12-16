@@ -1,12 +1,18 @@
 name = "RetosLean4"
-defaultTargets = ["RetosLean4"]
+defaultTargets = ["RetosLean4", "Lean4Web"]
 
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "v4.35.0"
+rev = "v4.37.0"
 
 [[lean_lib]]
 name = "RetosLean4"
 srcDir = "."
 globs = ["RetosLean4.+"]
+
+[[lean_lib]]
+name = "Lean4Web"
+srcDir = "."
+allowNonModules = true
+globs = ["Lean4Web.+"]

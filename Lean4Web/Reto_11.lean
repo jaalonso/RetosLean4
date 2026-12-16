@@ -30,7 +30,7 @@
 -- Demostraciones con Lean4
 -- ========================
 
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic
 
 def LimSuc (a : ℕ → ℝ) (L : ℝ) : Prop :=
@@ -161,4 +161,4 @@ by
 -- ============
 
 variable (x y : ℝ)
-#check (abs_abs_sub_abs_le x y : |(|x|) - (|y|)| ≤ |x - y|)
+-- #check (abs_abs_sub_abs_le x y : |(|x|) - (|y|)| ≤ |x - y|)

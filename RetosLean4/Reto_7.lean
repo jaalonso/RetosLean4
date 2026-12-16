@@ -185,7 +185,7 @@ Injective.comp hg hf
 -- ============
 
 /-
-#check (Injective.comp : Injective g → Injective f → Injective (g ∘ f))
+-- #check (Injective.comp : Injective g → Injective f → Injective (g ∘ f))
 -/
 
 -- Soluciones colaborativas

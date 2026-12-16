@@ -68,7 +68,7 @@
 -- Demostraciones en Lean 4
 -- ========================
 
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic
 
 open Finset
@@ -435,14 +435,14 @@ variable (n m : ℕ)
 variable (x y z : ℝ)
 variable (f : ℝ → ℝ)
 variable (s : Finset ℕ)
-#check (Nat.eq_of_le_of_lt_succ : n ≤ m → m < n + 1 → m = n)
-#check (abs_add_le x y : |x + y| ≤ |x| + |y|)
-#check (abs_nonneg x : 0 ≤ |x|)
-#check (add_lt_add_right : y < z → ∀ x, x + y < x + z)
-#check (add_sub_cancel x y : x + (y - x) = y)
-#check (congrArg f : x = y → f x = f y)
-#check (le_max_left x y : x ≤ max x y)
-#check (le_max_right x y : y ≤ max x y)
-#check (le_of_lt : x < y → x ≤ y)
-#check (mem_range : m ∈ range n ↔ m < n)
-#check (single_le_sum : (∀ i ∈ s, 0 ≤ a i) → ∀ i : ℕ, i ∈ s → a i ≤ ∑ x ∈ s, a x)
+-- #check (Nat.eq_of_le_of_lt_succ : n ≤ m → m < n + 1 → m = n)
+-- #check (abs_add_le x y : |x + y| ≤ |x| + |y|)
+-- #check (abs_nonneg x : 0 ≤ |x|)
+-- #check (add_lt_add_right : y < z → ∀ x, x + y < x + z)
+-- #check (add_sub_cancel x y : x + (y - x) = y)
+-- #check (congrArg f : x = y → f x = f y)
+-- #check (le_max_left x y : x ≤ max x y)
+-- #check (le_max_right x y : y ≤ max x y)
+-- #check (le_of_lt : x < y → x ≤ y)
+-- #check (mem_range : m ∈ range n ↔ m < n)
+-- #check (single_le_sum : (∀ i ∈ s, 0 ≤ a i) → ∀ i : ℕ, i ∈ s → a i ≤ ∑ x ∈ s, a x)

@@ -82,7 +82,7 @@
 -- Demostraciones con Lean4
 -- ========================
 
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 
 variable {u v : ℕ → ℝ}
 variable {a : ℝ}

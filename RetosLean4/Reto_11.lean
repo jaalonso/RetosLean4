@@ -162,7 +162,7 @@ by
 
 /-
 variable (x y : ℝ)
-#check (abs_abs_sub_abs_le x y : |(|x|) - (|y|)| ≤ |x - y|)
+-- #check (abs_abs_sub_abs_le x y : |(|x|) - (|y|)| ≤ |x - y|)
 -/
 
 -- Soluciones colaborativas
