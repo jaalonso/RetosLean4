@@ -27,12 +27,15 @@
 -- Demostraciones en Lean 4
 -- ========================
 
-module
-
 import Mathlib.Tactic
+
+import Mathlib.Algebra.Order.Archimedean.Defs
 
 def IsCauchy {X : Type*} [AddGroup X] [Lattice X] (a : ℕ → X) : Prop :=
   ∀ (ε : X), 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ m ≥ N, |a m - a n| < ε
+
+def SeqBddAbove {X : Type*} [LE X] (a : ℕ → X) : Prop :=
+  ∃ M : X, ∀ n, a n ≤ M
 
 def SeqBddBelow {X : Type*} [LE X] (a : ℕ → X) : Prop :=
   ∃ M : X, ∀ n, M ≤ a n
@@ -47,7 +50,7 @@ variable {a : ℕ → X}
 -- ================
 
 lemma exists_ordered_gap_of_not_isCauchy
-  {X : Type*} [Field X] [LinearOrder X]
+  {X : Type*} [CommRing X] [LinearOrder X]
   {a : ℕ → X}
   (hC : ¬ IsCauchy a)
   : ∃ ε : X, 0 < ε ∧ ∀ (N : ℕ), ∃ n ≥ N, ∃ m ≥ n, ε ≤ |a m - a n| :=
@@ -78,8 +81,10 @@ by
 -- Lema del reto 36
 -- ================
 
-lemma exists_linear_growth
-  {X : Type*} [Field X] [LinearOrder X] [IsStrictOrderedRing X]
+theorem exists_linear_growth
+  {X : Type*} [CommRing X]
+              [LinearOrder X]
+              [IsStrictOrderedRing X]
   {a : ℕ → X}
   (ha : Monotone a)
   (hC : ¬ IsCauchy a)
@@ -131,13 +136,15 @@ by
        _ = a (σ^[k + 1] 0) - a 0 :=
              by rw [Function.iterate_succ_apply']
 
--- Lemas del reto 37
--- =================
+-- Lema del reto 37
+-- ================
 
-def SeqBddAbove {X : Type*} [LE X] (a : ℕ → X) : Prop :=
-  ∃ M : X, ∀ n, a n ≤ M
-
-lemma IsCauchy_of_Monotone_of_SeqBddAbove
+theorem IsCauchy_of_Monotone_of_SeqBddAbove
+  {X : Type*} [Field X]
+              [LinearOrder X]
+              [IsStrictOrderedRing X]
+              [Archimedean X]
+  {a : ℕ → X}
   (h1 : Monotone a)
   (h2 : SeqBddAbove a)
   : IsCauchy a :=
@@ -172,11 +179,11 @@ by
      _ ≤ M :=
            hM (σ^[k] 0)
 
--- Lemas del reto 38
--- =================
+-- Lema del reto 38
+-- ================
 
-lemma isCauchy_neg
-  {X : Type*} [Field X] [LinearOrder X]
+theorem isCauchy_neg
+  {X : Type*} [AddCommGroup X] [Lattice X]
   {a : ℕ → X}
   (ha : IsCauchy a)
   : IsCauchy (-a) :=
@@ -225,6 +232,11 @@ by
 -- ===============
 
 theorem IsCauchy_of_Antitone_of_SeqBddBelow
+  {X : Type*} [Field X]
+              [LinearOrder X]
+              [IsStrictOrderedRing X]
+              [Archimedean X]
+  {a : ℕ → X}
   (ha1 : Antitone a)
   (ha2 : SeqBddBelow a)
   : IsCauchy a :=

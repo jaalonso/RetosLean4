@@ -153,6 +153,8 @@ by
 -- ===============
 
 public theorem AntitoneSubseq_of_HasInfinitePeaks
+  {X : Type*} [LinearOrder X]
+  {a : ℕ → X}
   (ha : HasInfinitePeaks a)
   : ∃ b, Subseq b a ∧ Antitone b :=
 by

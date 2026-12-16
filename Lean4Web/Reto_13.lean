@@ -34,9 +34,11 @@
 -- ========================
 
 import Mathlib.Basic.Real.Basic
+
 import Mathlib.Tactic
 
 variable (x y : ℝ)
+variable (f : ℝ → ℝ)
 
 -- 1ª demostración
 -- ===============
@@ -131,7 +133,7 @@ abs_abs_sub_abs_le x y
 -- Lemas usados
 -- ============
 
-variable (f : ℝ → ℝ)
+/-
 -- #check (abs_abs_sub_abs_le x y : |(|x| - |y|)| ≤ |x - y|)
 -- #check (abs_add_le x y : |x + y| ≤ |x| + |y|)
 -- #check (abs_le' : |x| ≤ y ↔ x ≤ y ∧ -x ≤ y)
@@ -143,3 +145,31 @@ variable (f : ℝ → ℝ)
 -- #check (sub_add_cancel x y: (x - y) + y = x)
 -- #check (sub_le_sub_right : x ≤ y → ∀ z, x - z ≤ y - z)
 -- #check (sub_sub_self x y : x - (x - y) = y)
+-/
+
+-- Soluciones colaborativas
+-- ========================
+
+-- Solución C1
+-- ===========
+
+example : |(|x| - |y|)| ≤ |x - y| :=
+by
+  rw [← sq_le_sq]
+  -- ⊢ (|x| - |y|) ^ 2 ≤ (x - y) ^ 2
+  calc (|x| - |y|)^2
+       = |x| ^ 2 - 2 * |x| * |y| + |y| ^ 2 := by grind
+     _ = x ^ 2 - 2 * |x * y| + y ^ 2       := by grind
+     _ ≤ x ^ 2 - 2 * x * y + y ^ 2         := by grind
+     _ = (x - y) ^ 2                       := by grind
+
+-- Solución C2
+-- ===========
+
+example : |(|x| - |y|)| ≤ |x - y| :=
+by
+  rcases abs_cases x with ⟨hx, hx'⟩ | ⟨hx, hx'⟩ <;>
+  rcases abs_cases y with ⟨hy, hy'⟩ | ⟨hy, hy'⟩ <;>
+  rcases abs_cases (x - y) with ⟨hxy, hxy'⟩ | ⟨hxy, hxy'⟩ <;>
+  rcases abs_cases (|x| - |y|) with ⟨h, h'⟩ | ⟨h, h'⟩ <;>
+  linarith

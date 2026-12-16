@@ -38,7 +38,7 @@
 import Mathlib.Tactic
 
 def SeqLim (a : ℕ → ℝ) (L : ℝ) : Prop :=
-  ∀ ε > 0, ∃ k, ∀ n ≥ k, |a n - L| < ε
+  ∀ ε > 0, ∃ k : ℕ, ∀ n ≥ k, |a n - L| < ε
 
 variable {a : ℕ → ℝ}
 variable {L : ℝ}

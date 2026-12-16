@@ -7,7 +7,7 @@
 -- ---------------------------------------------------------------
 -- Demostrar que si a es una sucesión creciente que no es de Cauchy,
 -- entonces existen ε > 0 y σ : ℕ → ℕ tales que, para todo k ∈ ℕ,
---    kε ≤ a(σᵏ(0)) - a(0),
+--    k · ε ≤ a(σᵏ(0)) - a(0),
 -- donde σᵏ denota la k-ésima iterada de σ.
 -- ---------------------------------------------------------------
 
@@ -39,14 +39,14 @@
 --          = a(σ⁰(0)) - a(0)
 --
 -- Paso inductivo. Supongamos que se cumple, para k,
---    kε ≤ a(σᵏ(0)) - a(0).                                 (HI)
+--    k · ε ≤ a(σᵏ(0)) - a(0).                                 (HI)
 -- Queremos probar que
---    (k + 1)ε ≤ a(σᵏ⁺¹(0)) - a(0).
+--    (k + 1) · ε ≤ a(σᵏ⁺¹(0)) - a(0).
 -- Para abreviar, sea
 --    m = σᵏ(0).
 -- Entonces
---    (k + 1)ε
---    = kε + ε
+--    (k + 1) · ε
+--    = k · ε + ε
 --        [por álgebra]
 --    ≤ (a(m) - a(0)) + |a(σ(m)) - a(τ(m))|
 --        [por HI y (4)]
@@ -64,15 +64,18 @@
 -- Demostraciones en Lean 4
 -- ========================
 
-module
-
 import Mathlib.Tactic
 
 def IsCauchy {X : Type*} [AddGroup X] [Lattice X] (a : ℕ → X) : Prop :=
   ∀ (ε : X), 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ m ≥ N, |a m - a n| < ε
 
--- Del Reto 35
--- ===========
+variable {X : Type*} [CommRing X]
+                     [LinearOrder X]
+                     [IsStrictOrderedRing X]
+variable {a : ℕ → X}
+
+-- Lema del reto 35
+-- ================
 
 lemma exists_ordered_gap_of_not_isCauchy
   {X : Type*} [CommRing X] [LinearOrder X]
@@ -103,14 +106,8 @@ by
   · -- hmn2 : m ≤ n
     exact ⟨m, hm, n, hmn2, by rwa [abs_sub_comm]⟩
 
-
 -- 1ª demostración
 -- ===============
-
-variable {X : Type*} [CommRing X]
-                     [LinearOrder X]
-                     [IsStrictOrderedRing X]
-variable {a : ℕ → X}
 
 example
   (ha : Monotone a)
@@ -194,6 +191,10 @@ by
 -- ===============
 
 theorem exists_linear_growth
+  {X : Type*} [CommRing X]
+              [LinearOrder X]
+              [IsStrictOrderedRing X]
+  {a : ℕ → X}
   (ha : Monotone a)
   (hC : ¬ IsCauchy a)
   : ∃ (ε : X) (σ : ℕ → ℕ), 0 < ε ∧ ∀ k : ℕ, k * ε ≤ a (σ^[k] 0) - a 0 :=

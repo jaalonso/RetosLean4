@@ -1,7 +1,7 @@
 -- Reto_37.lean
 -- Las sucesiones crecientes y acotadas superiormente son de Cauchy.
 -- José A. Alonso Jiménez <https://jaalonso.github.io>
--- Sevilla, 14-diciembre-2026
+-- Sevilla, 6-noviembre-2026
 -- ---------------------------------------------------------------
 
 -- ---------------------------------------------------------------
@@ -43,8 +43,6 @@
 -- Demostraciones en Lean 4
 -- ========================
 
-module
-
 import Mathlib.Tactic
 
 def IsCauchy {X : Type*} [AddGroup X] [Lattice X] (a : ℕ → X) : Prop :=
@@ -53,8 +51,14 @@ def IsCauchy {X : Type*} [AddGroup X] [Lattice X] (a : ℕ → X) : Prop :=
 def SeqBddAbove {X : Type*} [LE X] (a : ℕ → X) : Prop :=
   ∃ M : X, ∀ n, a n ≤ M
 
--- Lemas de los retos 35 y 36
--- ==========================
+variable {X : Type*} [Field X]
+                     [LinearOrder X]
+                     [IsStrictOrderedRing X]
+                     [Archimedean X]
+variable {a : ℕ → X}
+
+-- Lema del reto 35
+-- ================
 
 lemma exists_ordered_gap_of_not_isCauchy
   {X : Type*} [CommRing X] [LinearOrder X]
@@ -85,8 +89,13 @@ by
   · -- hmn2 : m ≤ n
     exact ⟨m, hm, n, hmn2, by rwa [abs_sub_comm]⟩
 
-lemma exists_linear_growth
-  {X : Type*} [CommRing X] [LinearOrder X] [IsStrictOrderedRing X]
+-- Lema del reto 36
+-- ================
+
+theorem exists_linear_growth
+  {X : Type*} [CommRing X]
+              [LinearOrder X]
+              [IsStrictOrderedRing X]
   {a : ℕ → X}
   (ha : Monotone a)
   (hC : ¬ IsCauchy a)
@@ -137,15 +146,6 @@ by
              zero_add (a (σ m) - a 0)
        _ = a (σ^[k + 1] 0) - a 0 :=
              by rw [Function.iterate_succ_apply']
-
--- Variables
--- =========
-
-variable {X : Type*} [Field X]
-                     [LinearOrder X]
-                     [IsStrictOrderedRing X]
-                     [Archimedean X]
-variable {a : ℕ → X}
 
 -- 1ª demostración
 -- ===============
@@ -217,6 +217,11 @@ by
 -- ===============
 
 theorem IsCauchy_of_Monotone_of_SeqBddAbove
+  {X : Type*} [Field X]
+              [LinearOrder X]
+              [IsStrictOrderedRing X]
+              [Archimedean X]
+  {a : ℕ → X}
   (h1 : Monotone a)
   (h2 : SeqBddAbove a)
   : IsCauchy a :=

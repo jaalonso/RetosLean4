@@ -53,9 +53,10 @@
 -- ========================
 
 import Mathlib.Basic.Real.Basic
+
 import Mathlib.Tactic
 
-def LimSuc (a : ℕ → ℝ) (L : ℝ) : Prop :=
+def SeqLim (a : ℕ → ℝ) (L : ℝ) : Prop :=
   ∀ ε > 0, ∃ k : ℕ, ∀ n ≥ k, |a n - L| < ε
 
 variable {a b : ℕ → ℝ}
@@ -65,8 +66,8 @@ variable {L M : ℝ}
 -- ===============
 
 example
-  (ha : LimSuc a L)
-  (hb : LimSuc b M)
+  (ha : SeqLim a L)
+  (hb : SeqLim b M)
   (hLM : L < M)
   : ∃ k, ∀ n ≥ k, a n < b n :=
 by
@@ -85,8 +86,8 @@ by
 -- ===============
 
 example
-  (ha : LimSuc a L)
-  (hb : LimSuc b M)
+  (ha : SeqLim a L)
+  (hb : SeqLim b M)
   (hLM : L < M)
   : ∃ k, ∀ n ≥ k, a n < b n :=
 by
@@ -116,16 +117,16 @@ by
 -- ===============
 
 example
-    (ha : LimSuc a L)
-    (hb : LimSuc b M)
+    (ha : SeqLim a L)
+    (hb : SeqLim b M)
     (hLM : L < M) :
     ∃ k, ∀ n ≥ k, a n < b n := by
   set ε := (M - L) / 2 with ε_def
   -- ε_def : ε = (M - L) / 2
-  obtain ⟨k1, hk1⟩ := ha ε (by positivity)
+  obtain ⟨k1, hk1⟩ := ha ε (half_pos (sub_pos_of_lt hLM))
   -- k1 : ℕ
   -- hk1 : ∀ n ≥ k1, |a n - L| < ε
-  obtain ⟨k2, hk2⟩ := hb ε (by positivity)
+  obtain ⟨k2, hk2⟩ := hb ε (half_pos (sub_pos_of_lt hLM))
   -- k2 : ℕ
   -- hk2 : ∀ n ≥ k2, |b n - M| < ε
   set k := max k1 k2
@@ -154,8 +155,8 @@ example
 -- ===============
 
 example
-  (ha : LimSuc a L)
-  (hb : LimSuc b M)
+  (ha : SeqLim a L)
+  (hb : SeqLim b M)
   (hLM : L < M)
   : ∃ k, ∀ n ≥ k, a n < b n :=
 by
@@ -194,8 +195,8 @@ by
 -- ===============
 
 example
-  (ha : LimSuc a L)
-  (hb : LimSuc b M)
+  (ha : SeqLim a L)
+  (hb : SeqLim b M)
   (hLM : L < M)
   : ∃ k, ∀ n ≥ k, a n < b n :=
 by
@@ -203,3 +204,34 @@ by
   obtain ⟨k1, hk1⟩ := ha ε (by grind)
   obtain ⟨k2, hk2⟩ := hb ε (by grind)
   exact ⟨max k1 k2, fun _ _ => by grind⟩
+
+-- Soluciones colaborativas
+-- ========================
+
+-- Solución C1
+-- ===========
+
+example
+  (ha : SeqLim a L)
+  (hb : SeqLim b M)
+  (hLM : L < M)
+  : ∃ k, ∀ n ≥ k, a n < b n :=
+by
+  set c := (L + M) / 2 with hc
+  -- c : ℝ
+  -- hc : c = (L + M) / 2
+  obtain ⟨k1, hk1⟩ := ha (c - L) (by linarith)
+  -- k1 : ℕ
+  -- hk1 : ∀ n ≥ k1, |a n - L| < c - L
+  obtain ⟨k2, hk2⟩ := hb (M - c) (by linarith)
+  -- k2 : ℕ
+  -- hk2 : ∀ n ≥ k2, |b n - M| < M - c
+  refine ⟨max k1 k2, fun n hn => ?_⟩
+  -- n : ℕ
+  -- hn : n ≥ max k1 k2
+  -- ⊢ a n < b n
+  have h1 : a n - L < c - L :=
+    (abs_lt.mp (hk1 n (le_of_max_le_left hn))).2
+  have h2 : -(M - c) < b n - M :=
+    (abs_lt.mp (hk2 n (le_of_max_le_right hn))).1
+  linarith

@@ -85,11 +85,6 @@ module
 import Mathlib.Basic.Real.Basic
 public import RetosLean4.Defs -- IsExtraction
 
-/-
-def IsExtraction (φ : ℕ → ℕ) : Prop :=
-  StrictMono φ
--/
-
 variable (φ : ℕ → ℕ)
 
 -- 1ª demostración
@@ -152,6 +147,7 @@ by
 -- ===============
 
 public theorem isExtraction_of_lt_succ
+  (φ : ℕ → ℕ)
   (hφ : ∀ n, φ n < φ (n + 1))
   : IsExtraction φ :=
 strictMono_nat_of_lt_succ hφ

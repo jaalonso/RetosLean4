@@ -32,10 +32,14 @@
 -- Demostración con Lean4
 -- ======================
 
-import Mathlib.Tactic
 import Mathlib.Data.Nat.Prime.Defs
 
+import Mathlib.Tactic
+
+import Mathlib.NumberTheory.Bertrand
+
 open Nat
+variable (k m n : ℕ)
 
 -- 1ª demostración
 -- ===============
@@ -66,18 +70,18 @@ example (n : ℕ) : ∃ p, n ≤ p ∧ Nat.Prime p := by
 -- 2ª demostración
 -- ===============
 
-lemma L1 (n : ℕ) : n ! + 1 ≠ 1 :=
+lemma Challenge4_L1 (n : ℕ) : n ! + 1 ≠ 1 :=
   Nat.ne_of_gt (succ_lt_succ (factorial_pos n))
 
-lemma L2 (n : ℕ) : Nat.Prime (minFac (n ! + 1)) :=
-  minFac_prime (L1 n)
+lemma Challenge4_L2 (n : ℕ) : Nat.Prime (minFac (n ! + 1)) :=
+  minFac_prime (Challenge4_L1 n)
 
-lemma L3 (n : ℕ) : n ≤ minFac (n ! + 1) :=
+lemma Challenge4_L3 (n : ℕ) : n ≤ minFac (n ! + 1) :=
 by
   by_contra h1
   -- h1 : ¬n ≤ minFac (n ! + 1)
   -- ⊢ False
-  apply Nat.Prime.not_dvd_one (L2 n)
+  apply Nat.Prime.not_dvd_one (Challenge4_L2 n)
   -- ⊢ (n ! + 1).minFac ∣ 1
   have h2 : minFac (n ! + 1) ∣ n ! :=
     dvd_factorial (minFac_pos _) (le_of_not_ge h1)
@@ -87,7 +91,7 @@ example (n : ℕ) : ∃ p, n ≤ p ∧ Nat.Prime p :=
 by
   use minFac (n ! + 1)
   -- ⊢ n ≤ (n ! + 1).minFac ∧ Nat.Prime (n ! + 1).minFac
-  exact ⟨L3 n, L2 n⟩
+  exact ⟨Challenge4_L3 n, Challenge4_L2 n⟩
 
 -- 3ª demostración
 -- ===============
@@ -98,7 +102,7 @@ exists_infinite_primes n
 -- Lemas usados
 -- ============
 
-variable (k m n : ℕ)
+/-
 -- #check (Nat.Prime.not_dvd_one : Nat.Prime n → ¬n ∣ 1)
 -- #check (Nat.dvd_add_iff_right : k ∣ m → (k ∣ n ↔ k ∣ m + n))
 -- #check (Nat.lt_add_of_pos_left : 0 < k → n < k + n)
@@ -111,3 +115,21 @@ variable (k m n : ℕ)
 -- #check (minFac_pos n : 0 < minFac n)
 -- #check (minFac_prime : n ≠ 1 → Nat.Prime (minFac n))
 -- #check (succ_lt_succ : n < m → n + 1 < m + 1)
+-/
+
+-- Soluciones colaborativas
+-- ========================
+
+example (n : ℕ) : ∃ p, n ≤ p ∧ Nat.Prime p :=
+by
+  rcases Nat.eq_zero_or_pos n with rfl | hn
+  · -- ⊢ ∃ p, 0 ≤ p ∧ Nat.Prime p
+    exact ⟨2, Nat.zero_le _, Nat.prime_two⟩
+  · -- n : ℕ
+    -- hn : n > 0
+    -- ⊢ ∃ p, n ≤ p ∧ Nat.Prime p
+    obtain ⟨p, hp, hnp, -⟩ := Nat.exists_prime_lt_and_le_two_mul n hn.ne'
+    -- p : ℕ
+    -- hp : Nat.Prime p
+    -- hnp : n < p
+    exact ⟨p, hnp.le, hp⟩

@@ -46,9 +46,10 @@
 -- ========================
 
 import Mathlib.Basic.Real.Basic
+
 import Mathlib.Tactic
 
-def LimSuc (a : ℕ → ℝ) (L : ℝ) : Prop :=
+def SeqLim (a : ℕ → ℝ) (L : ℝ) : Prop :=
   ∀ ε > 0, ∃ k : ℕ, ∀ n ≥ k, |a n - L| < ε
 
 variable {a : ℕ → ℝ}
@@ -59,11 +60,11 @@ variable {L : ℝ}
 
 example
   (ha : ∀ k, ∃ n ≥ k, |a n| > 10)
-  : ¬ ∃ L, LimSuc a L ∧ |L| < 5 :=
+  : ¬ ∃ L, SeqLim a L ∧ |L| < 5 :=
 by
   intro ⟨L, hL1, hL2⟩
   -- L : ℝ
-  -- hL1 : LimSuc a L
+  -- hL1 : SeqLim a L
   -- hL2 : |L| < 5
   -- ⊢ False
   obtain ⟨k, hk⟩ := hL1 5 (by norm_num)
@@ -80,11 +81,11 @@ by
 
 example
   (ha : ∀ k, ∃ n ≥ k, |a n| > 10)
-  : ¬ ∃ L, LimSuc a L ∧ |L| < 5 :=
+  : ¬ ∃ L, SeqLim a L ∧ |L| < 5 :=
 by
   intro ⟨L, hL1, hL2⟩
   -- L : ℝ
-  -- hL1 : LimSuc a L
+  -- hL1 : SeqLim a L
   -- hL2 : |L| < 5
   -- ⊢ False
   obtain ⟨k, hk⟩ := hL1 5 (by norm_num)
@@ -107,11 +108,11 @@ by
 
 example
   (ha : ∀ k, ∃ n ≥ k, |a n| > 10)
-  : ¬ ∃ L, LimSuc a L ∧ |L| < 5 :=
+  : ¬ ∃ L, SeqLim a L ∧ |L| < 5 :=
 by
   intro ⟨L, hL1, hL2⟩
   -- L : ℝ
-  -- hL1 : LimSuc a L
+  -- hL1 : SeqLim a L
   -- hL2 : |L| < 5
   -- ⊢ False
   obtain ⟨k, hk⟩ := hL1 5 (by positivity)
@@ -129,13 +130,3 @@ by
      _ ≤ |a n - L| + |L|  := abs_add_le (a n - L) L
      _ < 5 + 5            := add_lt_add h5 hL2
      _ = 10               := by norm_num
-
--- Lemas usados
--- ============
-
-variable (a b c d : ℝ)
-
--- #check (abs_add_le a b : |a + b| ≤ |a| + |b|)
--- #check (add_lt_add : a < b → c < d → a + c < b + d)
--- #check (lt_irrefl a : ¬a < a)
--- #check (sub_add_cancel a b : (a - b) + b = a)

@@ -31,12 +31,9 @@
 -- Demostraciones en Lean 4
 -- ========================
 
-module
-
 import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic
 
-variable (a : ℕ → ℝ)
+import Mathlib.Tactic
 
 def SeqLim (a : ℕ → ℝ) (L : ℝ) : Prop :=
   ∀ ε > 0, ∃ k : ℕ, ∀ n ≥ k, |a n - L| < ε
@@ -44,16 +41,23 @@ def SeqLim (a : ℕ → ℝ) (L : ℝ) : Prop :=
 def SeqConv (a : ℕ → ℝ) : Prop :=
   ∃ L, SeqLim a L
 
-def SeqBdd (a : ℕ → ℝ) : Prop :=
+def SeqBdd {X : Type*} [Ring X] [LinearOrder X] [IsStrictOrderedRing X] (a : ℕ → X) : Prop :=
   ∃ M > 0, ∀ n, |a n| ≤ M
 
 def IsExtraction (φ : ℕ → ℕ) : Prop :=
   StrictMono φ
 
-def Subseq (v u : ℕ → ℝ) : Prop :=
+def Subseq {X : Type*} [LE X] (v u : ℕ → X) : Prop :=
   ∃ φ, IsExtraction φ ∧ v = u ∘ φ
 
+variable (a : ℕ → ℝ)
+
+-- Lemas del reto 17
+-- =================
+
 open Finset
+
+variable (a : ℕ → ℝ)
 
 lemma Challenge17_L1
   (h : SeqLim a L)
@@ -77,9 +81,9 @@ lemma Challenge17_L2
                  (fun j _ => abs_nonneg (a j))
                  (mem_range.mpr hi)⟩
 
-lemma seqBdd_of_seqConv -- del Reto 17
-  (ha : SeqConv a) :
-  SeqBdd a :=
+theorem seqBdd_of_seqConv
+  (ha : SeqConv a)
+  : SeqBdd a :=
 by
   obtain ⟨L, hL⟩ := ha
   -- L : ℝ
@@ -90,7 +94,7 @@ by
   obtain ⟨C, hC⟩ := Challenge17_L2 a k
   -- C : ℝ
   -- hC : ∀ i < k, |a i| ≤ C
-  set M := max (|L| + 1) C
+  set M := max (|L| + 1) C with hM
   -- hM : M = max (|L| + 1) C
   use M
   -- ⊢ M > 0 ∧ ∀ (n : ℕ), |a n| ≤ M
@@ -113,9 +117,6 @@ by
       calc |a n|
            ≤ |L| + 1 := le_of_lt (hk n hn2)
          _ ≤ M       := le_max_left (|L| + 1) _
-
--- Soluciones del reto
--- ===================
 
 -- 1ª demostración
 -- ===============

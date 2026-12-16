@@ -72,6 +72,8 @@ by
 -- ===============
 
 public theorem isCauchy_neg
+  {X : Type*} [AddCommGroup X] [Lattice X]
+  {a : ℕ → X}
   (ha : IsCauchy a)
   : IsCauchy (-a) :=
 by

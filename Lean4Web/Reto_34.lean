@@ -1,15 +1,16 @@
 -- Reto_34.lean
--- Extracción a lo largo de la cual P siempre se cumple.
+-- Si P se cumple para números arbitrariamente grandes, existe una
+--   extracción a lo largo de la cual P siempre se cumple.
 -- José A. Alonso Jiménez <https://jaalonso.github.io>
--- Sevilla, 30-noviembre-2026
+-- Sevilla, 5-noviembre-2026
 -- ---------------------------------------------------------------
 
 -- ---------------------------------------------------------------
--- Sea P una propiedad de los números naturales que se cumple para
--- números arbitrariamente grandes; es decir,
+-- Sea P : ℕ → Prop una propiedad de los números naturales que p
+-- se cumple para números arbitrariamente grandes; es decir,
 --    ∀ N, ∃ n > N, P(n)
 --
--- Demostrar que existe una función de extracción (es decir, una
+-- Demuestrar que existe una función de extracción (es decir, una
 -- función φ : ℕ → ℕ estrictamente creciente) a lo largo de la
 -- cual P siempre se cumple; es decir,
 --    ∀ n, P(φ(n))
@@ -21,6 +22,19 @@
 --
 --    def IsExtraction (φ : ℕ → ℕ) : Prop :=
 --      StrictMono φ
+--
+--    lemma isExtraction_of_Iterate -- Reto 33
+--      (φ : ℕ → ℕ)
+--      (hφ : ∀ n, n < φ n)
+--      (n₀ : ℕ)
+--      : IsExtraction (fun n ↦ φ^[n] n₀) :=
+--    by
+--      apply strictMono_nat_of_lt_succ
+--      -- ⊢ ∀ (n : ℕ), φ^[n] n₀ < φ^[n + 1] n₀
+--      intro n
+--      -- n : ℕ
+--      -- ⊢ φ^[n] n₀ < φ^[n + 1] n₀
+--      simpa [Function.iterate_succ_apply'] using hφ (φ^[n] n₀)
 --
 --    variable (P : ℕ → Prop)
 --
@@ -70,27 +84,33 @@
 -- Demostraciones en Lean 4
 -- ========================
 
-module
-
 import Mathlib.Basic.Real.Basic
-
-open Function
-
-variable (P : ℕ → Prop)
-
--- Resultados de retos anteriores
--- ==============================
 
 def IsExtraction (φ : ℕ → ℕ) : Prop :=
   StrictMono φ
 
-lemma isExtraction_of_Iterate -- Reto 33
+open Function
+variable (P : ℕ → Prop)
+
+-- Lema del reto 32
+-- ================
+
+theorem isExtraction_of_lt_succ
+  (φ : ℕ → ℕ)
+  (hφ : ∀ n, φ n < φ (n + 1))
+  : IsExtraction φ :=
+strictMono_nat_of_lt_succ hφ
+
+-- Lema del reto 33
+-- ================
+
+theorem isExtraction_of_Iterate
   (φ : ℕ → ℕ)
   (hφ : ∀ n, n < φ n)
   (n₀ : ℕ)
   : IsExtraction (fun n ↦ φ^[n] n₀) :=
 by
-  apply strictMono_nat_of_lt_succ
+  apply isExtraction_of_lt_succ
   -- ⊢ ∀ (n : ℕ), φ^[n] n₀ < φ^[n + 1] n₀
   intro n
   -- n : ℕ
@@ -131,6 +151,7 @@ by
 -- ===============
 
 theorem exists_extraction_of_frequently
+  (P : ℕ → Prop)
   (h : ∀ N, ∃ n > N, P n)
   : ∃ φ : ℕ → ℕ, IsExtraction φ ∧ ∀ n, P (φ n) :=
 by
@@ -142,7 +163,7 @@ by
   -- ⊢ ∀ (n : ℕ), P ((fun n => τ^[n] (τ 0)) n)
   intro n
   -- n : ℕ
-  -- ⊢ P ((fun n => τ^[n] (τ 0)) n)
+  -- ⊢ ⊢ P ((fun n => τ^[n] (τ 0)) n)
   show P (τ^[n + 1] 0)
   rw [Function.iterate_succ_apply']
   -- ⊢ P (τ (τ^[n] 0))

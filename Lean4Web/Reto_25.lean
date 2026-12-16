@@ -9,11 +9,8 @@
 -- aₙ y bₙ; es decir, que
 --    (c₀, c₁, c₂, ...) = (a₀, b₀, a₁, b₁, a₂, b₂, ...)
 --
--- Si cₙ es convergente, entonces aₙ y bₙ también lo son y
--- ambas convergen al mismo límite que cₙ.
---
--- El reto consiste en demostrar que si cₙ converge a L, entonces
--- aₙ y bₙ convergen a L.
+-- Demostrar que si cₙ converge a L, entonces aₙ y bₙ convergen
+-- a L.
 --
 -- Para ello, completar la siguiente teoría
 --    import Mathlib.Tactic
@@ -30,7 +27,35 @@
 --    by sorry
 -- ---------------------------------------------------------------
 
-module
+-- Demostración en lenguaje natural
+-- ================================
+
+-- En primer lugar, se demuestra que a converge a L. Para ello,
+-- sea ε > 0 y tenemos que demostrar que existe un k ∈ ℕ tal que
+--    ∀ n ≥ k, |aₙ - L| < ε                                     (1)
+-- Puesto que c converge a L existe un k ∈ ℕ tal que
+--    ∀ n ≥ k, |cₙ - L| < ε                                     (2)
+-- Veamos que con dicho k se cumple (1). Para ello, sea n ∈ ℕ
+-- tal que
+--    n ≥ k                                                     (3)
+-- Entonces,
+--    |aₙ - L| = |c(2n) - L|     [por ser 2n par]
+--             < ε               [por (2), ya que 2n ≥ n ≥ k]
+--
+-- En segundo lugar, se demuestra que b converge a L. Para ello,
+-- sea ε > 0 y tenemos que demostrar que existe un k ∈ ℕ tal que
+--    ∀ n ≥ k, |bₙ - L| < ε                                     (4)
+-- Puesto que c converge a L existe un k ∈ ℕ tal que
+--    ∀ n ≥ k, |cₙ - L| < ε                                     (5)
+-- Veamos que con dicho k se cumple (4). Para ello, sea n ∈ ℕ
+-- tal que
+--    n ≥ k                                                     (6)
+-- Entonces,
+--    |bₙ - L| = |c(2n+1) - L|   [por ser 2n+1 impar]
+--             < ε               [por (5), ya que 2n+1 ≥ n ≥ k]
+
+-- Demostraciones en Lean 4
+-- ========================
 
 import Mathlib.Tactic
 
@@ -209,8 +234,6 @@ by
 -- ===============
 
 lemma seqLim_comp
-  {c : ℕ → ℝ}
-  {L : ℝ}
   {f : ℕ → ℕ}
   (hL : SeqLim c L)
   (hf : ∀ n, n ≤ f n)

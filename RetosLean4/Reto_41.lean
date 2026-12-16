@@ -182,6 +182,8 @@ by
 -- ===============
 
 public theorem MonotoneSubseq_of_NotHasInfinitePeaks
+  {X : Type*} [LinearOrder X]
+  {a : ℕ → X}
   (ha : ¬ HasInfinitePeaks a)
   : ∃ b, Subseq b a ∧ Monotone b :=
 by

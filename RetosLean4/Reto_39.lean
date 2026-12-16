@@ -30,6 +30,7 @@
 module
 
 import Mathlib.Tactic
+public import Mathlib.Algebra.Order.Archimedean.Defs
 public import RetosLean4.Defs -- IsCauchy, SeqBddBelow
 import RetosLean4.Reto_37 -- IsCauchy_of_Monotone_of_SeqBddAbove
 import RetosLean4.Reto_38 -- isCauchy_neg
@@ -65,6 +66,11 @@ by
 -- ===============
 
 public theorem IsCauchy_of_Antitone_of_SeqBddBelow
+  {X : Type*} [Field X]
+              [LinearOrder X]
+              [IsStrictOrderedRing X]
+              [Archimedean X]
+  {a : ℕ → X}
   (ha1 : Antitone a)
   (ha2 : SeqBddBelow a)
   : IsCauchy a :=

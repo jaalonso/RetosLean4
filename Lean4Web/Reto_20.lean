@@ -40,23 +40,25 @@
 -- ========================
 
 import Mathlib.Basic.Real.Basic
+
 import Mathlib.Tactic
 
-def LimSuc (a : ℕ → ℝ) (L : ℝ) : Prop :=
+def SeqLim (a : ℕ → ℝ) (L : ℝ) : Prop :=
   ∀ ε > 0, ∃ k : ℕ, ∀ n ≥ k, |a n - L| < ε
 
-def CotaSup (a : ℕ → ℝ) (M : ℝ) : Prop :=
+def IsUB (a : ℕ → ℝ) (M : ℝ) : Prop :=
   ∀ n, a n ≤ M
 
 variable {a : ℕ → ℝ}
 variable {L M : ℝ}
+variable (x y : ℝ)
 
 -- 1ª solución
 -- ===========
 
 example
-  (ha : LimSuc a L)
-  (hM : CotaSup a M)
+  (ha : SeqLim a L)
+  (hM : IsUB a M)
   : L ≤ M :=
 by
   by_contra hL
@@ -75,8 +77,8 @@ by
 -- ===========
 
 example
-  (ha : LimSuc a L)
-  (hM : CotaSup a M)
+  (ha : SeqLim a L)
+  (hM : IsUB a M)
   : L ≤ M :=
 by
   by_contra hL
@@ -100,8 +102,8 @@ by
 -- ===========
 
 example
-  (ha : LimSuc a L)
-  (hM : CotaSup a M)
+  (ha : SeqLim a L)
+  (hM : IsUB a M)
   : L ≤ M :=
 by
   by_contra hL
@@ -129,8 +131,8 @@ by
 -- ===========
 
 example
-  (ha : LimSuc a L)
-  (hM : CotaSup a M)
+  (ha : SeqLim a L)
+  (hM : IsUB a M)
   : L ≤ M :=
 by
   by_contra hL
@@ -156,7 +158,7 @@ by
 -- Lemas usados
 -- ============
 
-variable (x y : ℝ)
+/-
 -- #check (le_refl x : x ≤ x)
 -- #check (lt_irrefl x : ¬x < x)
 -- #check (neg_le_abs x : -x ≤ |x|)
@@ -166,3 +168,4 @@ variable (x y : ℝ)
 -- #check (sub_lt_sub_left : x < y → ∀ z, z - y < z - x)
 -- #check (sub_pos : 0 < x - y ↔ y < x)
 -- #check (sub_sub_self x y : x - (x - y) = y)
+-/

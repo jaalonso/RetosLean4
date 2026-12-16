@@ -55,16 +55,6 @@ public import RetosLean4.Reto_32 -- isExtraction_of_lt_succ
 
 variable (φ : ℕ → ℕ)
 
-/-
-def IsExtraction (φ : ℕ → ℕ) : Prop :=
-  StrictMono φ
-
-lemma isExtraction_of_lt_succ -- Reto 32
-  (hφ : ∀ n, φ n < φ (n + 1))
-  : IsExtraction φ :=
-strictMono_nat_of_lt_succ hφ
--/
-
 -- 1ª demostración
 -- ===============
 
@@ -103,6 +93,7 @@ by
 -- ===============
 
 public theorem isExtraction_of_Iterate
+  (φ : ℕ → ℕ)
   (hφ : ∀ n, n < φ n)
   (n₀ : ℕ)
   : IsExtraction (fun n ↦ φ^[n] n₀) :=

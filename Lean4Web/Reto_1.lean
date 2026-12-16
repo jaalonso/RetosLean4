@@ -9,7 +9,7 @@
 --
 -- Se define que L es el límite de la sucesión a, por
 --
--- def LimSuc (a : ℕ → ℝ) (L : ℝ) : Prop :=
+-- def SeqLim (a : ℕ → ℝ) (L : ℝ) : Prop :=
 --   ∀ ε > 0, ∃ k : ℕ, ∀ n ≥ k, |a n - L| < ε
 --
 -- Demostrar que si para todo n, aₙ=1/n, entonces la sucesión
@@ -22,12 +22,12 @@
 --
 -- variable (a : ℕ → ℝ)
 --
--- def LimSuc (a : ℕ → ℝ) (L : ℝ) : Prop :=
+-- def SeqLim (a : ℕ → ℝ) (L : ℝ) : Prop :=
 --   ∀ ε > 0, ∃ k : ℕ, ∀ n ≥ k, |a n - L| < ε
 --
 -- example
 --   (ha : ∀ n, a n = 1 / n)
---   : LimSuc a 0 :=
+--   : SeqLim a 0 :=
 -- by sorry
 -- -----------------------------------------------------------
 
@@ -49,19 +49,18 @@
 -- ========================
 
 import Mathlib.Basic.Real.Basic
+
 import Mathlib.Tactic
 
-variable (a : ℕ → ℝ)
-
-def LimSuc (a : ℕ → ℝ) (L : ℝ) : Prop :=
+def SeqLim (a : ℕ → ℝ) (L : ℝ) : Prop :=
   ∀ ε > 0, ∃ k : ℕ, ∀ n ≥ k, |a n - L| < ε
+
+variable (a : ℕ → ℝ)
 
 -- 1ª solución
 -- ===========
 
-namespace Solucion1
-
-lemma L1
+lemma L1_1_1
   {ε : ℝ}
   (hε : ε > 0)
   {k : ℕ}
@@ -69,7 +68,7 @@ lemma L1
   : 0 < (k : ℝ) :=
 (one_div_pos.mpr hε).trans hk
 
-lemma L2
+lemma L1_1_2
   {ε : ℝ}
   (hε : ε > 0)
   {k : ℕ}
@@ -82,11 +81,11 @@ by
   · -- ⊢ 0 < ε
     gcongr
   · -- ⊢ 0 < ↑k
-    exact L1 hε hk
+    exact L1_1_1 hε hk
 
 example
   (ha : ∀ n, a n = 1 / n)
-  : LimSuc a 0 :=
+  : SeqLim a 0 :=
 by
   intro ε hε
   -- ε : ℝ
@@ -106,17 +105,13 @@ by
       = |a n|         := by grind
     _ = |1 / (n : ℝ)| := by grind
     _ = 1 / n         := by grind
-    _ ≤ 1 / k         := by gcongr ; exact L1 hε hk
-    _ < ε             := L2 hε hk
-
-end Solucion1
+    _ ≤ 1 / k         := by gcongr ; exact L1_1_1 hε hk
+    _ < ε             := L1_1_2 hε hk
 
 -- 2ª solución
 -- ===========
 
-namespace Solucion2
-
-lemma L1
+lemma L1_2_1
   {n : ℕ}
   : 0 ≤ 1 / (n : ℝ) :=
 by
@@ -127,15 +122,15 @@ by
   · -- ⊢ 0 ≤ ↑n
     exact Nat.cast_nonneg n
 
-lemma L2
+lemma L1_2_2
   {n : ℕ}
   : |1 / (n : ℝ)| = 1 / n :=
 by
   apply abs_of_nonneg
   -- ⊢ 0 ≤ 1 / ↑n
-  exact L1
+  exact L1_2_1
 
-lemma L3
+lemma L1_2_3
   {ε : ℝ}
   (hε : ε > 0)
   {k : ℕ}
@@ -145,7 +140,7 @@ by calc
   (0 : ℝ) < 1 / ε := one_div_pos.mpr hε
   _       < k     := hk
 
-lemma L4
+lemma L1_2_4
   {ε : ℝ}
   (hε : ε > 0)
   {k n : ℕ}
@@ -155,11 +150,11 @@ lemma L4
 by
   apply one_div_le_one_div_of_le
   · -- ⊢ 0 < ↑k
-    exact L3 hε hk
+    exact L1_2_3 hε hk
   · -- ⊢ ↑k ≤ ↑n
     exact Nat.cast_le.mpr hn
 
-lemma L5
+lemma L1_2_5
   {ε : ℝ}
   (hε : ε > 0)
   {k : ℕ}
@@ -172,11 +167,11 @@ by
   · -- ⊢ 0 < ε
     exact RCLike.ofReal_pos.mp hε
   · -- ⊢ 0 < ↑k
-    exact L3 hε hk
+    exact L1_2_3 hε hk
 
-example
+theorem seqLim_zero_of_eq_one_div
   (ha : ∀ n, a n = 1 / n)
-  : LimSuc a 0 :=
+  : SeqLim a 0 :=
 by
   intro ε hε
   -- ε : ℝ
@@ -195,8 +190,6 @@ by
   calc |a n - 0|
        = |a n|         := by simp [sub_zero]
      _ = |1 / (n : ℝ)| := by rw [ha]
-     _ = 1 / n         := L2
-     _ ≤ 1 / k         := L4 hε hk hn
-     _ < ε             := L5 hε hk
-
-end Solucion2
+     _ = 1 / n         := L1_2_2
+     _ ≤ 1 / k         := L1_2_4 hε hk hn
+     _ < ε             := L1_2_5 hε hk

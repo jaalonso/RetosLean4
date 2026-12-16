@@ -69,20 +69,24 @@
 -- ========================
 
 import Mathlib.Basic.Real.Basic
+
 import Mathlib.Tactic
 
-open Finset
-
-def LimSuc (a : ℕ → ℝ) (L : ℝ) : Prop :=
+def SeqLim (a : ℕ → ℝ) (L : ℝ) : Prop :=
   ∀ ε > 0, ∃ k : ℕ, ∀ n ≥ k, |a n - L| < ε
 
-def SucConvergente (a : ℕ → ℝ) : Prop :=
-  ∃ L, LimSuc a L
+def SeqConv (a : ℕ → ℝ) : Prop :=
+  ∃ L, SeqLim a L
 
-def SucAcotada (a : ℕ → ℝ) : Prop :=
-  ∃ M, ∀ n, |a n| ≤ M
+def SeqBdd {X : Type*} [Ring X] [LinearOrder X] [IsStrictOrderedRing X] (a : ℕ → X) : Prop :=
+  ∃ M > 0, ∀ n, |a n| ≤ M
 
+open Finset
 variable (a : ℕ → ℝ)
+variable (n m : ℕ)
+variable (x y z : ℝ)
+variable (f : ℝ → ℝ)
+variable (s : Finset ℕ)
 
 -- Demostraciones del 1º lema
 -- ==========================
@@ -91,7 +95,7 @@ variable (a : ℕ → ℝ)
 -- ---------------
 
 example
-  (h : LimSuc a L)
+  (h : SeqLim a L)
   : ∃ k, ∀ n ≥ k, |a n| < |L| + 1 :=
 by
   obtain ⟨k, hk⟩ := h 1 one_pos
@@ -105,7 +109,7 @@ by
 -- ---------------
 
 example
-  (h : LimSuc a L)
+  (h : SeqLim a L)
   : ∃ k, ∀ n ≥ k, |a n| < |L| + 1 :=
 by
   obtain ⟨k, hk⟩ := h 1 one_pos
@@ -123,7 +127,7 @@ by
 -- ---------------
 
 example
-  (h : LimSuc a L)
+  (h : SeqLim a L)
   : ∃ k, ∀ n ≥ k, |a n| < |L| + 1 :=
 by
   obtain ⟨k, hk⟩ := h 1 one_pos
@@ -135,7 +139,7 @@ by
 -- ---------------
 
 example
-  (h : LimSuc a L)
+  (h : SeqLim a L)
   : ∃ k, ∀ n ≥ k, |a n| < |L| + 1 :=
 (h 1 one_pos).imp fun _ _ _ _ => by grind
 
@@ -143,7 +147,7 @@ example
 -- ---------------
 
 example
-  (h : LimSuc a L)
+  (h : SeqLim a L)
   : ∃ k, ∀ n ≥ k, |a n| < |L| + 1 :=
 by
   obtain ⟨k, hk⟩ := h 1 one_pos
@@ -164,7 +168,7 @@ by
 -- ---------------
 
 example
-  (h : LimSuc a L)
+  (h : SeqLim a L)
   : ∃ k, ∀ n ≥ k, |a n| < |L| + 1 :=
 by
   obtain ⟨k, hk⟩ := h 1 one_pos
@@ -185,7 +189,7 @@ by
 -- ---------------
 
 example
-  (h : LimSuc a L)
+  (h : SeqLim a L)
   : ∃ k, ∀ n ≥ k, |a n| < |L| + 1 :=
 by
   obtain ⟨k, hk⟩ := h 1 one_pos
@@ -205,8 +209,8 @@ by
 -- 8ª demostración
 -- ---------------
 
-lemma L1
-  (h : LimSuc a L)
+lemma Challenge17_L1
+  (h : SeqLim a L)
   : ∃ k, ∀ n ≥ k, |a n| < |L| + 1 :=
   (h 1 one_pos).imp fun _k hk n hn =>
     -- _k : ℕ
@@ -387,7 +391,7 @@ by
 -- 8ª demostración
 -- ---------------
 
-lemma L2
+lemma Challenge17_L2
   (k : ℕ)
   : ∃ M, ∀ i < k, |a i| ≤ M :=
   ⟨∑ i ∈ range k, |a i|,
@@ -398,43 +402,47 @@ lemma L2
 -- Demostraciones del ejercicio
 -- ============================
 
-example
-  (ha : SucConvergente a) :
-  SucAcotada a :=
+theorem seqBdd_of_seqConv
+  (ha : SeqConv a)
+  : SeqBdd a :=
 by
   obtain ⟨L, hL⟩ := ha
   -- L : ℝ
-  -- hL : LimSuc a L
-  obtain ⟨k, hk⟩ := L1 a hL
+  -- hL : SeqLim a L
+  obtain ⟨k, hk⟩ := Challenge17_L1 a hL
   -- k : ℕ
   -- hk : ∀ n ≥ k, |a n| < |L| + 1
-  obtain ⟨C, hC⟩ := L2 a k
+  obtain ⟨C, hC⟩ := Challenge17_L2 a k
   -- C : ℝ
   -- hC : ∀ i < k, |a i| ≤ C
   set M := max (|L| + 1) C with hM
   -- hM : M = max (|L| + 1) C
   use M
-  -- ⊢ ∀ (n : ℕ), |a n| ≤ M
-  intro n
-  -- n : ℕ
-  -- ⊢ |a n| ≤ M
-  rcases lt_or_ge n k with hn1 | hn2
-  · -- hn1 : n < k
-    calc |a n|
-         ≤ C := hC n hn1
-       _ ≤ M := le_max_right _ C
-  · -- hn2 : k ≤ n
-    calc |a n|
-         ≤ |L| + 1 := le_of_lt (hk n hn2)
-       _ ≤ M       := le_max_left (|L| + 1) _
+  -- ⊢ M > 0 ∧ ∀ (n : ℕ), |a n| ≤ M
+  constructor
+  · -- ⊢ M > 0
+    calc M
+         ≥ |L| + 1 := le_max_left (|L| + 1) C
+       _ ≥ 0 + 1   := add_le_add_left (abs_nonneg L) 1
+       _ = 1       := zero_add 1
+       _ > 0       := Real.zero_lt_one
+  · intro n
+    -- n : ℕ
+    -- ⊢ |a n| ≤ M
+    rcases lt_or_ge n k with hn1 | hn2
+    · -- hn1 : n < k
+      calc |a n|
+           ≤ C := hC n hn1
+         _ ≤ M := le_max_right _ C
+    · -- hn2 : k ≤ n
+      calc |a n|
+           ≤ |L| + 1 := le_of_lt (hk n hn2)
+         _ ≤ M       := le_max_left (|L| + 1) _
 
 -- Lemas usados
 -- ============
 
-variable (n m : ℕ)
-variable (x y z : ℝ)
-variable (f : ℝ → ℝ)
-variable (s : Finset ℕ)
+/-
 -- #check (Nat.eq_of_le_of_lt_succ : n ≤ m → m < n + 1 → m = n)
 -- #check (abs_add_le x y : |x + y| ≤ |x| + |y|)
 -- #check (abs_nonneg x : 0 ≤ |x|)
@@ -446,3 +454,4 @@ variable (s : Finset ℕ)
 -- #check (le_of_lt : x < y → x ≤ y)
 -- #check (mem_range : m ∈ range n ↔ m < n)
 -- #check (single_le_sum : (∀ i ∈ s, 0 ≤ a i) → ∀ i : ℕ, i ∈ s → a i ≤ ∑ x ∈ s, a x)
+-/

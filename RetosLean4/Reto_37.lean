@@ -125,6 +125,11 @@ by
 -- ===============
 
 public theorem IsCauchy_of_Monotone_of_SeqBddAbove
+  {X : Type*} [Field X]
+              [LinearOrder X]
+              [IsStrictOrderedRing X]
+              [Archimedean X]
+  {a : ℕ → X}
   (h1 : Monotone a)
   (h2 : SeqBddAbove a)
   : IsCauchy a :=

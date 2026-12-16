@@ -65,31 +65,26 @@
 
 import Mathlib.Tactic
 
-variable {a : ℕ → ℝ}
-
--- Definiciones
--- ============
-
--- L es el límite de la sucesión a.
 def SeqLim (a : ℕ → ℝ) (L : ℝ) : Prop :=
   ∀ ε > 0, ∃ k : ℕ, ∀ n ≥ k, |a n - L| < ε
 
--- La sucesión a es convergente.
 def SeqConv (a : ℕ → ℝ) : Prop :=
   ∃ L, SeqLim a L
 
--- φ es una función de extracción.
 def IsExtraction (φ : ℕ → ℕ) : Prop :=
   StrictMono φ
 
--- v es una subsucesión de u.
-def Subseq (v u : ℕ → ℝ) : Prop :=
+def Subseq {X : Type*} [LE X] (v u : ℕ → X) : Prop :=
   ∃ φ, IsExtraction φ ∧ v = u ∘ φ
 
--- Lemas auxiliares demostrados en retos anteriores
--- ================================================
+variable {a : ℕ → ℝ}
 
-lemma seqLim_unique -- del Reto 9
+-- Lema del reto 9
+-- ===============
+
+variable {a : ℕ → ℝ}
+
+theorem seqLim_unique
   (hL : SeqLim a L)
   (hM : SeqLim a M)
   : L = M :=
@@ -121,27 +116,33 @@ by
        _ < ε/2 + ε/2               := add_lt_add h4 h5
        _ = ε                       := add_halves ε
 
-lemma seqLim_of_subseq -- del reto 21
-  {u v : ℕ → ℝ}
-  {a : ℝ}
-  (hv : Subseq v u)
-  (ha : SeqLim u a)
-  : SeqLim v a :=
+-- Lema del reto 21
+-- ================
+
+variable {L : ℝ}
+
+theorem seqLim_of_subseq
+  (hb : Subseq b a)
+  (hL : SeqLim a L)
+  : SeqLim b L :=
 by
-  obtain ⟨φ, hφ, rfl⟩ := hv
+  obtain ⟨φ, hφ, rfl⟩ := hb
   -- φ : ℕ → ℕ
   -- hφ : IsExtraction φ
-  -- ⊢ SeqLim (u ∘ φ) a
+  -- ⊢ SeqLim (a ∘ φ) L
   intros ε hε
   -- ε : ℝ
   -- hε : ε > 0
-  -- ⊢ ∃ k, ∀ n ≥ k, |(u ∘ φ) n - a| < ε
-  obtain ⟨k, hk⟩ := ha ε hε
+  -- ⊢ ∃ k, ∀ n ≥ k, |(a ∘ φ) n - L| < ε
+  obtain ⟨k, hk⟩ := hL ε hε
   -- k : ℕ
-  -- hk : ∀ n ≥ k, |u n - a| < ε
+  -- hk : ∀ n ≥ k, |a n - L| < ε
   exact ⟨k, fun n hn ↦ hk (φ n) (le_trans hn hφ.le_apply)⟩
 
-lemma not_seqConv_of_subseq_seqLim_ne -- del Reto 22
+-- Lema del reto 22
+-- ================
+
+theorem not_seqConv_of_subseq_seqLim_ne
   (hb₁ : Subseq b₁ a)
   (hL₁ : SeqLim b₁ L₁)
   (hb₂ : Subseq b₂ a)
@@ -156,7 +157,14 @@ by
   exact h ((seqLim_unique hL₁ (seqLim_of_subseq hb₁ hL)).trans
            (seqLim_unique (seqLim_of_subseq hb₂ hL) hL₂))
 
-lemma seqLim_const -- del Reto 23
+-- Lema del reto 23
+-- ================
+
+variable {a : ℕ → ℝ}
+
+variable {L : ℝ}
+
+theorem seqLim_const
   (h : ∀ n, a n = L)
   : SeqLim a L :=
 by
@@ -174,9 +182,6 @@ by
    _ = |0|        := congrArg abs (sub_self L)
    _ = 0          := abs_zero
    _ < ε          := hε
-
--- Soluciones del ejercicio
--- ========================
 
 -- 1ª demostración
 -- ===============

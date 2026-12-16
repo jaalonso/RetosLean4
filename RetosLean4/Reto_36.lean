@@ -160,6 +160,10 @@ by
 -- ===============
 
 public theorem exists_linear_growth
+  {X : Type*} [CommRing X]
+              [LinearOrder X]
+              [IsStrictOrderedRing X]
+  {a : ℕ → X}
   (ha : Monotone a)
   (hC : ¬ IsCauchy a)
   : ∃ (ε : X) (σ : ℕ → ℕ), 0 < ε ∧ ∀ k : ℕ, k * ε ≤ a (σ^[k] 0) - a 0 :=

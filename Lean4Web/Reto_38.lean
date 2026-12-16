@@ -32,8 +32,6 @@
 -- Demostraciones en Lean 4
 -- ========================
 
-module
-
 import Mathlib.Tactic
 
 def IsCauchy {X : Type*} [AddGroup X] [Lattice X] (a : ℕ → X) : Prop :=
@@ -73,7 +71,9 @@ by
 -- 2ª demostración
 -- ===============
 
-example
+theorem isCauchy_neg
+  {X : Type*} [AddCommGroup X] [Lattice X]
+  {a : ℕ → X}
   (ha : IsCauchy a)
   : IsCauchy (-a) :=
 by
@@ -99,7 +99,7 @@ by
 -- 3ª demostración
 -- ===============
 
-theorem isCauchy_neg
+example
   (ha : IsCauchy a)
   : IsCauchy (-a) :=
 by

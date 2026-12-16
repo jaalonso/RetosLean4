@@ -1,5 +1,5 @@
 -- Reto_33.lean
--- Si n < φ(n) para todo n, entonces la órbita de φ es una extracción.
+-- La órbita de una función que supera la identidad es una extracción,
 -- José A. Alonso Jiménez <https://jaalonso.github.io>
 -- Sevilla, 3-noviembre-2026
 -- ---------------------------------------------------------------
@@ -16,10 +16,15 @@
 -- (φ^[n] n₀) representa la iterada φⁿ(n₀):
 --    import Mathlib.Basic.Real.Basic
 --
+--    variable (φ : ℕ → ℕ)
+--
 --    def IsExtraction (φ : ℕ → ℕ) : Prop :=
 --      StrictMono φ
 --
---    variable (φ : ℕ → ℕ)
+--    lemma isExtraction_of_lt_succ -- Reto 32
+--      (hφ : ∀ n, φ n < φ (n + 1))
+--      : IsExtraction φ :=
+--    strictMono_nat_of_lt_succ hφ
 --
 --    example
 --      (hφ : ∀ n, n < φ n)
@@ -42,8 +47,6 @@
 -- Demostraciones en Lean 4
 -- ========================
 
-module
-
 import Mathlib.Basic.Real.Basic
 
 def IsExtraction (φ : ℕ → ℕ) : Prop :=
@@ -51,7 +54,11 @@ def IsExtraction (φ : ℕ → ℕ) : Prop :=
 
 variable (φ : ℕ → ℕ)
 
-lemma isExtraction_of_lt_succ -- Reto 32
+-- Lema del reto 32
+-- ================
+
+theorem isExtraction_of_lt_succ
+  (φ : ℕ → ℕ)
   (hφ : ∀ n, φ n < φ (n + 1))
   : IsExtraction φ :=
 strictMono_nat_of_lt_succ hφ
@@ -94,6 +101,7 @@ by
 -- ===============
 
 theorem isExtraction_of_Iterate
+  (φ : ℕ → ℕ)
   (hφ : ∀ n, n < φ n)
   (n₀ : ℕ)
   : IsExtraction (fun n ↦ φ^[n] n₀) :=

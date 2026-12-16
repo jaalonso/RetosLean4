@@ -62,11 +62,6 @@ module
 import Mathlib.Tactic
 import RetosLean4.Defs -- SeqLim
 
-/-
-def SeqLim (a : ℕ → ℝ) (L : ℝ) : Prop :=
-  ∀ ε > 0, ∃ k : ℕ, ∀ n ≥ k, |a n - L| < ε
--/
-
 variable {a b c : ℕ → ℝ}
 variable {L : ℝ}
 

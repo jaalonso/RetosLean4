@@ -129,15 +129,3 @@ by
      _ ≤ |a n - L| + |L|  := abs_add_le (a n - L) L
      _ < 5 + 5            := add_lt_add h5 hL2
      _ = 10               := by norm_num
-
--- Lemas usados
--- ============
-
-/-
-variable (a b c d : ℝ)
-
--- #check (abs_add_le a b : |a + b| ≤ |a| + |b|)
--- #check (add_lt_add : a < b → c < d → a + c < b + d)
--- #check (lt_irrefl a : ¬a < a)
--- #check (sub_add_cancel a b : (a - b) + b = a)
--/

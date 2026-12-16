@@ -40,8 +40,6 @@
 -- Demostraciones en Lean 4
 -- ========================
 
-module
-
 import Mathlib.Tactic
 
 def IsCauchy {X : Type*} [AddGroup X] [Lattice X] (a : ℕ → X) : Prop :=
@@ -86,7 +84,9 @@ by
 -- 2ª demostración
 -- ===============
 
-theorem exists_ordered_gap_of_not_isCauchy
+lemma exists_ordered_gap_of_not_isCauchy
+  {X : Type*} [CommRing X] [LinearOrder X]
+  {a : ℕ → X}
   (hC : ¬ IsCauchy a)
   : ∃ ε : X, 0 < ε ∧ ∀ (N : ℕ), ∃ n ≥ N, ∃ m ≥ n, ε ≤ |a m - a n| :=
 by

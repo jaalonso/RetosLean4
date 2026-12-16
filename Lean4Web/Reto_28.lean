@@ -1,7 +1,7 @@
 -- Reto_28.lean
 -- La sucesión aₙ = n no está acotada.
 -- José A. Alonso Jiménez <https://jaalonso.github.io>
--- Sevilla, 17-noviembre-2026
+-- Sevilla, 28-octubre-2026
 -- ---------------------------------------------------------------------
 
 -- ---------------------------------------------------------------
@@ -62,12 +62,11 @@
 -- Demostraciones en Lean 4
 -- ========================
 
-module
-
 import Mathlib.Basic.Real.Basic
+
 import Mathlib.Tactic
 
-def SeqBdd (a : ℕ → ℝ) : Prop :=
+def SeqBdd {X : Type*} [Ring X] [LinearOrder X] [IsStrictOrderedRing X] (a : ℕ → X) : Prop :=
   ∃ M > 0, ∀ n, |a n| ≤ M
 
 variable {a : ℕ → ℝ}

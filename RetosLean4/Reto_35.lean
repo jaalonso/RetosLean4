@@ -85,6 +85,8 @@ by
 -- ===============
 
 public lemma exists_ordered_gap_of_not_isCauchy
+  {X : Type*} [CommRing X] [LinearOrder X]
+  {a : ℕ → X}
   (hC : ¬ IsCauchy a)
   : ∃ ε : X, 0 < ε ∧ ∀ (N : ℕ), ∃ n ≥ N, ∃ m ≥ n, ε ≤ |a m - a n| :=
 by

@@ -121,12 +121,9 @@
 
 import Mathlib.Tactic
 
--- 1ª solución
--- ===========
+variable (n m k : ℕ)
 
-namespace Solucion1
-
-lemma aux : ∀ m ≥ 4, m ^ 2 ≤ 2 ^ m := by
+lemma aux1 : ∀ m ≥ 4, m ^ 2 ≤ 2 ^ m := by
   intro m
   -- m : ℕ
   -- ⊢ m ≥ 4 → m ^ 2 ≤ 2 ^ m
@@ -166,16 +163,12 @@ example : ∃ k : ℕ, ∀ n : ℕ, (n + k) ^ 2 ≤ 2 ^ (n + k) := by
   -- ⊢ ∀ (n : ℕ), (n + 4) ^ 2 ≤ 2 ^ (n + 4)
   intro n
   -- ⊢ (n + 4) ^ 2 ≤ 2 ^ (n + 4)
-  exact aux (n + 4) (by grind)
-
-end Solucion1
+  exact aux1 (n + 4) (by grind)
 
 -- 2ª solución
 -- ===========
 
-namespace Solucion2
-
-lemma aux : ∀ m ≥ 4, m ^ 2 ≤ 2 ^ m := by
+lemma aux2 : ∀ m ≥ 4, m ^ 2 ≤ 2 ^ m := by
   intro m hm
   -- m : ℕ
   -- hm : m ≥ 4
@@ -208,16 +201,12 @@ example : ∃ k : ℕ, ∀ n : ℕ, (n + k) ^ 2 ≤ 2 ^ (n + k) := by
   -- ⊢ ∀ (n : ℕ), (n + 4) ^ 2 ≤ 2 ^ (n + 4)
   intro n
   -- ⊢ (n + 4) ^ 2 ≤ 2 ^ (n + 4)
-  exact aux (n + 4) (by grind)
-
-end Solucion2
+  exact aux2 (n + 4) (by grind)
 
 -- 3ª solución
 -- ===========
 
-namespace Solucion3
-
-lemma aux : ∀ m ≥ 4, m ^ 2 ≤ 2 ^ m := by
+lemma aux3 : ∀ m ≥ 4, m ^ 2 ≤ 2 ^ m := by
   intro m hm
   -- m : ℕ
   -- hm : m ≥ 4
@@ -250,16 +239,12 @@ example : ∃ k : ℕ, ∀ n : ℕ, (n + k) ^ 2 ≤ 2 ^ (n + k) := by
   -- ⊢ ∀ (n : ℕ), (n + 4) ^ 2 ≤ 2 ^ (n + 4)
   intro n
   -- ⊢ (n + 4) ^ 2 ≤ 2 ^ (n + 4)
-  exact aux (n + 4) (by omega)
-
-end Solucion3
+  exact aux3 (n + 4) (by omega)
 
 -- 4ª solución
 -- ===========
 
-namespace Solucion4
-
-lemma aux : ∀ m ≥ 4, m ^ 2 ≤ 2 ^ m := by
+lemma aux4 : ∀ m ≥ 4, m ^ 2 ≤ 2 ^ m := by
   intro m hm
   -- m : ℕ
   -- hm : m ≥ 4
@@ -290,14 +275,11 @@ lemma aux : ∀ m ≥ 4, m ^ 2 ≤ 2 ^ m := by
     _    = 2 ^ (n + 1)       := Nat.pow_succ'.symm
 
 example : ∃ k : ℕ, ∀ n : ℕ, (n + k) ^ 2 ≤ 2 ^ (n + k) :=
-  ⟨4, fun n => aux (n + 4) (by omega)⟩
-
-end Solucion4
+  ⟨4, fun n => aux4 (n + 4) (by omega)⟩
 
 -- Lemas usados
 -- ============
 
-variable (n m k : ℕ)
 -- #check (Nat.add_le_add_iff_left : n + m ≤ n + k ↔ m ≤ k)
 -- #check (Nat.add_le_add_left : n ≤ m → ∀ k, k + n ≤ k + m)
 -- #check (Nat.add_left_inj : m + n = k + n ↔ m = k)

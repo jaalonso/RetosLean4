@@ -46,10 +46,9 @@
 -- Demostraciones con Lean4
 -- ========================
 
-import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic
 
-def LimSuc (a : ℕ → ℝ) (L : ℝ) : Prop :=
+def SeqLim (a : ℕ → ℝ) (L : ℝ) : Prop :=
   ∀ ε > 0, ∃ k : ℕ, ∀ n ≥ k, |a n - L| < ε
 
 variable {a : ℕ → ℝ}
@@ -59,8 +58,8 @@ variable {L M : ℝ}
 -- ===============
 
 example
-  (hL : LimSuc a L)
-  (hM : LimSuc a M)
+  (hL : SeqLim a L)
+  (hM : SeqLim a M)
   : L = M :=
 by
   by_contra h
@@ -88,8 +87,8 @@ by
 -- ===============
 
 example
-  (hL : LimSuc a L)
-  (hM : LimSuc a M)
+  (hL : SeqLim a L)
+  (hM : SeqLim a M)
   : L = M :=
 by
   by_contra h
@@ -112,8 +111,8 @@ by
 -- ===============
 
 example
-  (hL : LimSuc a L)
-  (hM : LimSuc a M)
+  (hL : SeqLim a L)
+  (hM : SeqLim a M)
   : L = M :=
 by
   by_contra h
@@ -145,9 +144,9 @@ by
 -- 4ª demostración
 -- ===============
 
-theorem unicidad_limite
-  (hL : LimSuc a L)
-  (hM : LimSuc a M)
+theorem seqLim_unique
+  (hL : SeqLim a L)
+  (hM : SeqLim a M)
   : L = M :=
 by
   by_contra h
@@ -176,26 +175,3 @@ by
        _ = |a k - L| + |a k - M|   := congrArg (· + |a k - M|) (abs_sub_comm L (a k))
        _ < ε/2 + ε/2               := add_lt_add h4 h5
        _ = ε                       := add_halves ε
-
--- Lemas usados
--- ============
-
-namespace Lemas
-
-variable (a b c d : ℝ)
-variable (f : ℝ → ℝ)
--- #check (abs_add_le a b : |a + b| ≤ |a| + |b|)
--- #check (abs_sub_comm a b : |a - b| = |b - a|)
--- #check (abs_sub_pos : 0 < |a - b| ↔ a ≠ b)
--- #check (add_halves a : a / 2 + a / 2 = a)
--- #check (add_lt_add : a < b → c < d → a + c < b + d)
--- #check (add_zero a : a + 0 = a)
--- #check (congrArg f : a = b → f a = f b)
--- #check (half_pos : a > 0 → a / 2 > 0)
--- #check (le_max_left a b : a ≤ max a b)
--- #check (le_max_right a b : b ≤ max a b)
--- #check (lt_irrefl a : ¬a < a)
--- #check (sub_ne_zero_of_ne : a ≠ b → a - b ≠ 0)
--- #check (sub_self a : a - a = 0)
-
-end Lemas

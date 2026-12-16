@@ -76,19 +76,17 @@
 -- Demostraciones en Lean 4
 -- ========================
 
-module
-
 import Mathlib.Basic.Real.Basic
+
 import Mathlib.Tactic
 
-def IsCauchy (a : ℕ → ℝ) : Prop :=
-  ∀ (ε : ℝ), 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ m ≥ N, |a m - a n| < ε
-
-def SeqBdd (a : ℕ → ℝ) : Prop :=
+def SeqBdd {X : Type*} [Ring X] [LinearOrder X] [IsStrictOrderedRing X] (a : ℕ → X) : Prop :=
   ∃ M > 0, ∀ n, |a n| ≤ M
 
-open Finset
+def IsCauchy {X : Type*} [AddGroup X] [Lattice X] (a : ℕ → X) : Prop :=
+  ∀ (ε : X), 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ m ≥ N, |a m - a n| < ε
 
+open Finset
 variable (a : ℕ → ℝ)
 
 lemma cauchy_exists_bound_tail_terms
@@ -150,3 +148,25 @@ by
       calc |a n|
            ≤ |a k| + 1 := le_of_lt (hk n hn2)
          _ ≤ M         := le_max_left (|a k| + 1) _
+
+-- Lemas usados
+-- ============
+
+-- variable (b c d : ℝ)
+-- variable (m n : ℕ)
+-- variable (s : Finset ℕ)
+-- variable (f : ℕ → ℝ)
+-- #check (abs_add_le b c : |b + c| ≤ |b| + |c|)
+-- #check (abs_nonneg b : 0 ≤ |b|)
+-- #check (add_le_add_left : b ≤ c → ∀ d, b + d ≤ c + d)
+-- #check (add_lt_add_right : b < c → ∀ d, d + b < d + c)
+-- #check (add_sub_cancel b c : b + (c - b) = c)
+-- #check (le_max_left b c : b ≤ max b c)
+-- #check (le_max_right b c : c ≤ max b c)
+-- #check (lt_or_ge m n : m < n ∨ n ≤ m)
+-- #check (mem_range : m ∈ range n ↔ m < n)
+-- #check (Nat.le_refl n : n ≤ n)
+-- #check (one_pos : 0 < 1)
+-- #check (Real.zero_lt_one : (0 : ℝ) < 1)
+-- #check (single_le_sum : (∀ i ∈ s, 0 ≤ a i) → ∀ i : ℕ, i ∈ s → a i ≤ ∑ x ∈ s, a x)
+-- #check (zero_add b : 0 + b = b)

@@ -86,25 +86,25 @@
 -- =========================
 
 import Mathlib.Data.Nat.Basic
+
 import Mathlib.Tactic
 
 variable (n : ℕ)
-
 open Nat
+variable (k : ℕ)
+variable (a b c m k : ℕ)
 
 -- 1ª demostración (basada en la LN1)
 -- ==================================
 
-namespace Demostracion1
-
-lemma L1 : (17 * 25^n + 8 * 25^n) - 8 * 8^n =
-           17 * 25^n + (8 * 25^n - 8 * 8^n) :=
+lemma L5_1_1 : (17 * 25^n + 8 * 25^n) - 8 * 8^n =
+               17 * 25^n + (8 * 25^n - 8 * 8^n) :=
 by
   apply Nat.add_sub_assoc
   -- ⊢ 8 * 8 ^ n ≤ 8 * 25 ^ n
   bound
 
-lemma L2 : 17 ∣ 25^n - 8^n :=
+lemma L5_1_2 : 17 ∣ 25^n - 8^n :=
 by
   induction n with
   | zero =>
@@ -123,7 +123,7 @@ by
      _ = 25 * 25^n - 8 * 8^n              := by grind
      _ = (17+8) * 25^n - 8 * 8^n          := by grind
      _ = (17 * 25^n + 8 * 25^n) - 8 * 8^n := by grind
-     _ = 17 * 25^n + (8 * 25^n - 8 * 8^n) := L1 n
+     _ = 17 * 25^n + (8 * 25^n - 8 * 8^n) := L5_1_1 n
      _ = 17 * 25^n + 8 * (25^n - 8^n)     := by grind
      _ = 17 * 25^n + 8 * 17*k             := by grind
      _ = 17 * (25^n + 8 * k)              := by grind
@@ -137,17 +137,13 @@ by
         _ = 25^n - 8^n            := by norm_num
   rw [h1]
   -- ⊢ 17 ∣ 25 ^ n - 8 ^ n
-  exact L2 n
-
-end Demostracion1
+  exact L5_1_2 n
 
 -- 2ª demostración (explicitación de la 1ª)
 -- ========================================
 
-namespace Demostracion2
-
-lemma L1 : (17 * 25^n + 8 * 25^n) - 8 * 8^n =
-           17 * 25^n + (8 * 25^n - 8 * 8^n) :=
+lemma L5_2_1 : (17 * 25^n + 8 * 25^n) - 8 * 8^n =
+               17 * 25^n + (8 * 25^n - 8 * 8^n) :=
 by
   apply Nat.add_sub_assoc
   -- ⊢ 8 * 8 ^ n ≤ 8 * 25 ^ n
@@ -155,7 +151,7 @@ by
 
 example : 25 ^ (n + 1) = 25^n * 25 := by simp only [Nat.pow_add_one]
 
-lemma L2 : 17 ∣ 25^n - 8^n :=
+lemma L5_2_2 : 17 ∣ 25^n - 8^n :=
 by
   induction n with
   | zero =>
@@ -175,7 +171,7 @@ by
      _ = 25 * 25^n - 8 * 8^n              := by simp only [mul_comm]
      _ = (17+8) * 25^n - 8 * 8^n          := by norm_num
      _ = (17 * 25^n + 8 * 25^n) - 8 * 8^n := by simp only [right_distrib]
-     _ = 17 * 25^n + (8 * 25^n - 8 * 8^n) := L1 n
+     _ = 17 * 25^n + (8 * 25^n - 8 * 8^n) := L5_2_1 n
      _ = 17 * 25^n + 8 * (25^n - 8^n)     := by simp only [Nat.mul_sub]
      _ = 17 * 25^n + 8 * (17 * k)         := by rw [hk]
      _ = 17 * (25^n + 8 * k)              := by simp +arith
@@ -188,16 +184,12 @@ by
         _ = 25^n - 8^n            := by norm_num
   rw [h1]
   -- ⊢ 17 ∣ 25 ^ n - 8 ^ n
-  exact L2 n
-
-end Demostracion2
+  exact L5_2_2 n
 
 -- 3ª demostración (basada en la LN2)
 -- ==================================
 
-namespace Demostracion3
-
-lemma L1 : 2^(3*n) ≤ 5^(2*n) := by
+lemma L5_3_1 : 2^(3*n) ≤ 5^(2*n) := by
   have h : 2^3 ≤ 5^2 := by norm_num
   calc 2^(3*n)
        = (2^3)^n := pow_mul 2 3 n
@@ -221,29 +213,25 @@ by
     -- ⊢ 5^(2*(n+1))-2^(3*(n+1)) = 17*(25*k+2^(3*n))
     calc 5^(2*(n+1))-2^(3*(n+1))
          = 5^(2*n)*5^2-2^(3*n)*2^3         := by grind
-       _ = (17*k+2^(3*n))*5^2-2^(3*n)*2^3  := by grind [L1]
+       _ = (17*k+2^(3*n))*5^2-2^(3*n)*2^3  := by grind [L5_3_1]
        _ = 17*k*25+25*2^(3*n)-8*2^(3*n)    := by grind
        _ = 17*(25*k)+(25-8)*2^(3*n)        := by grind
        _ = 17*(25*k+2^(3*n))               := by grind
 
-end Demostracion3
-
 -- 4ª demostración (explicitación de la 3ª)
 -- ========================================
 
-namespace Demostracion4
-
-lemma L1 : 2^(3*n) ≤ 5^(2*n) := by
+lemma L5_4_1 : 2^(3*n) ≤ 5^(2*n) := by
   have h : 2^3 ≤ 5^2 := by norm_num
   calc 2^(3*n)
        = (2^3)^n := pow_mul 2 3 n
      _ ≤ (5^2)^n := Nat.pow_le_pow_left h n
      _ = 5^(2*n) := (pow_mul 5 2 n).symm
 
-lemma L2
+lemma L5_4_2
   (hk : 5 ^ (2 * n) - 2 ^ (3 * n) = 17 * k)
   : 5 ^ (2 * n) = 17 * k + 2 ^ (3 * n) :=
-(Nat.sub_eq_iff_eq_add (L1 n)).mp hk
+(Nat.sub_eq_iff_eq_add (L5_4_1 n)).mp hk
 
 example : 17 ∣ 5^(2 * n) - 2^(3 * n) :=
 by
@@ -263,17 +251,13 @@ by
     calc 5^(2*(n+1))-2^(3*(n+1))
          = 5^(2*n+2)-2^(3*n+3)             := by simp +arith only
        _ = 5^(2*n)*5^2-2^(3*n)*2^3         := by noncomm_ring
-       _ = (17*k+2^(3*n))*5^2-2^(3*n)*2^3  := by simp [hk, L2]
+       _ = (17*k+2^(3*n))*5^2-2^(3*n)*2^3  := by simp [hk, L5_4_2]
        _ = 17*k*25+25*2^(3*n)-8*2^(3*n)    := by omega
        _ = 17*(25*k)+(25-8)*2^(3*n)        := by omega
        _ = 17*(25*k+2^(3*n))               := by ring
 
-end Demostracion4
-
--- 5ª demostración (basasa en la LN3)
+-- 5ª demostración (basada en la LN3)
 -- ==================================
-
-namespace Demostracion5
 
 example : 17 ∣ 5^(2*n) - 2^(3*n) :=
 by
@@ -291,12 +275,8 @@ by
      _ = 0                  := by simp
      _ ≡ 0 [MOD 17]         := ModEq.refl 0
 
-end Demostracion5
-
 -- 6ª demostración (hasada en la LN4)
 -- ==================================
-
-namespace Demostracion6
 
 example : 17 ∣ (5 ^ (2 * n) - 2 ^ (3 * n)) :=
 by
@@ -309,23 +289,15 @@ by
 -- [pow_le_pow_left](https://1pt.co/ydx7a) que se demuestra por
 -- inducción.
 
-end Demostracion6
-
 -- 7ª demostración (simplificación de la 6ª)
--- ===============
-
-namespace Demostracion7
+-- =========================================
 
 example (n : ℕ) : 17 ∣ 5 ^ (2 * n) - 2 ^ (3 * n) :=
 by
   simpa [pow_mul] using Nat.sub_dvd_pow_sub_pow 25 8 n
 
-end Demostracion7
-
 -- 8ª demostración con comentarios
 -- ===============================
-
-namespace Demostracion8
 
 example (n : ℕ) : 17 ∣ 5 ^ (2 * n) - 2 ^ (3 * n) := by
   induction n with
@@ -366,12 +338,8 @@ example (n : ℕ) : 17 ∣ 5 ^ (2 * n) - 2 ^ (3 * n) := by
       rw [← Nat.mul_sub_left_distrib]
       apply dvd_mul_of_dvd_right ih
 
-end Demostracion8
-
 -- 9ª demostración (factorización de la 8ª)
 -- ========================================
-
-namespace Demostracion9
 
 example : 17 ∣ 5 ^ (2 * n) - 2 ^ (3 * n) := by
   induction n with
@@ -399,14 +367,8 @@ example : 17 ∣ 5 ^ (2 * n) - 2 ^ (3 * n) := by
     -- ⊢ 17 ∣ 17 * 5 ^ (2 * k) + 8 * (5 ^ (2 * k) - 2 ^ (3 * k))
     exact dvd_add (dvd_mul_right 17 _) (dvd_mul_of_dvd_right ih 8)
 
-end Demostracion9
-
 -- 10ª demostración
 -- ================
-
-namespace Demostracion10
-
-variable (k : ℕ)
 
 lemma L1 : 2 ^ (3 * k) ≤ 5 ^ (2 * k) := by
   rw [pow_mul, pow_mul]
@@ -436,12 +398,9 @@ example : 17 ∣ 5 ^ (2 * n) - 2 ^ (3 * n) := by
     -- ⊢ 17 ∣ 17*5^(2*k)+8*(5^(2*k)-2^(3*k))
     exact Dvd.dvd.add (Dvd.intro _ rfl) (Dvd.dvd.mul_left ih 8)
 
-end Demostracion10
-
 -- Lemas usados
 -- ============
 
-variable (a b c m k : ℕ)
 -- #check (Dvd.dvd.add : m ∣ n → m ∣ k → m ∣ n + k)
 -- #check (Dvd.dvd.mul_left : m ∣ n → ∀ k, m ∣ k * n)
 -- #check (Dvd.intro k : m * k = n → m ∣ n)

@@ -1,0 +1,11 @@
+# Generar todos los Lean4Web/Reto_*.lean
+python3 scripts/generar_lean4web.py
+
+# Generar solo el reto 39
+python3 scripts/generar_lean4web.py --only 39
+
+# Inspeccionar un archivo sin escribir nada
+python3 scripts/generar_lean4web.py --only 39 --stdout
+
+# CI: comprobar que los archivos generados están actualizados
+python3 scripts/generar_lean4web.py --check

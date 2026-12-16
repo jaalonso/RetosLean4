@@ -61,14 +61,6 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic
 public import RetosLean4.Defs -- SeqLim, SeqBdd
 
-/-
-def SeqLim (a : ℕ → ℝ) (L : ℝ) : Prop :=
-  ∀ ε > 0, ∃ k : ℕ, ∀ n ≥ k, |a n - L| < ε
-
-def SeqBdd (a : ℕ → ℝ) : Prop :=
-  ∃ M > 0, ∀ n, |a n| ≤ M
--/
-
 variable (a b : ℕ → ℝ)
 
 -- 1ª demostración

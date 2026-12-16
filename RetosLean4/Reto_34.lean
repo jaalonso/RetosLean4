@@ -94,24 +94,6 @@ open Function
 
 variable (P : ℕ → Prop)
 
-/-
-def IsExtraction (φ : ℕ → ℕ) : Prop :=
-  StrictMono φ
-
-lemma isExtraction_of_Iterate -- Reto 33
-  (φ : ℕ → ℕ)
-  (hφ : ∀ n, n < φ n)
-  (n₀ : ℕ)
-  : IsExtraction (fun n ↦ φ^[n] n₀) :=
-by
-  apply strictMono_nat_of_lt_succ
-  -- ⊢ ∀ (n : ℕ), φ^[n] n₀ < φ^[n + 1] n₀
-  intro n
-  -- n : ℕ
-  -- ⊢ φ^[n] n₀ < φ^[n + 1] n₀
-  simpa [Function.iterate_succ_apply'] using hφ (φ^[n] n₀)
--/
-
 -- 1ª demostración
 -- ===============
 
@@ -146,6 +128,7 @@ by
 -- ===============
 
 public theorem exists_extraction_of_frequently
+  (P : ℕ → Prop)
   (h : ∀ N, ∃ n > N, P n)
   : ∃ φ : ℕ → ℕ, IsExtraction φ ∧ ∀ n, P (φ n) :=
 by

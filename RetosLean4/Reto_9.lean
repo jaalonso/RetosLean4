@@ -175,33 +175,3 @@ by
        _ = |a k - L| + |a k - M|   := congrArg (· + |a k - M|) (abs_sub_comm L (a k))
        _ < ε/2 + ε/2               := add_lt_add h4 h5
        _ = ε                       := add_halves ε
-
--- Soluciones colaborativas
--- ========================
-
--- Solución SC1
--- ============
-
-open Filter Topology
-
-example
-  (hL : SeqLim a L)
-  (hM : SeqLim a M)
-  : L = M :=
-by
-  have h1 : ∀ {x : ℝ}, SeqLim a x → Tendsto a atTop (𝓝 x) := by
-    intro x hx
-    -- x : ℝ
-    -- hx : SeqLim a x
-    -- ⊢ Tendsto a atTop (𝓝 x)
-    rw [Metric.tendsto_atTop]
-    -- ⊢ ∀ ε > 0, ∃ N, ∀ n ≥ N, dist (a n) x < ε
-    intro ε hε
-    -- ε : ℝ
-    -- hε : ε > 0
-    -- ⊢ ∃ N, ∀ n ≥ N, dist (a n) x < ε
-    obtain ⟨k, hk⟩ := hx ε hε
-    -- k : ℕ
-    -- hk : ∀ n ≥ k, |a n - x| < ε
-    exact ⟨k, fun n hn => by simpa [Real.dist_eq] using hk n hn⟩
-  exact tendsto_nhds_unique (h1 hL) (h1 hM)

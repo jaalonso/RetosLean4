@@ -1,4 +1,4 @@
--- Reto_26.lean (Limite_cero_por_acotada.lean)
+-- Reto_26.lean
 -- Producto de una sucesión de límite cero por una acotada.
 -- Sevilla, 25-octubre-2026
 -- ---------------------------------------------------------------
@@ -55,15 +55,14 @@
 -- Demostraciones con Lean4
 -- ========================
 
-module
-
 import Mathlib.Basic.Real.Basic
+
 import Mathlib.Tactic
 
 def SeqLim (a : ℕ → ℝ) (L : ℝ) : Prop :=
   ∀ ε > 0, ∃ k : ℕ, ∀ n ≥ k, |a n - L| < ε
 
-def SeqBdd (a : ℕ → ℝ) : Prop :=
+def SeqBdd {X : Type*} [Ring X] [LinearOrder X] [IsStrictOrderedRing X] (a : ℕ → X) : Prop :=
   ∃ M > 0, ∀ n, |a n| ≤ M
 
 variable (a b : ℕ → ℝ)

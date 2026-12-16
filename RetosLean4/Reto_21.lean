@@ -7,7 +7,7 @@
 -- Una subsucesión se obtiene aplicando a la sucesión original una
 -- función de extracción; es decir, una función φ : ℕ → ℕ
 -- estrictamente creciente. Por ejemplo, la subsucesión
---    u₀, u₂, u₄, u₆, ...
+--    a₀, a₂, a₄, a₆, ...
 -- se obtiene con la función de extracción φ definida por
 -- φ(n) = 2n.
 --
@@ -17,13 +17,13 @@
 --    def IsExtraction (φ : ℕ → ℕ) :=
 --      StrictMono φ
 --
---    -- v es una subsucesión de u.
---    def Subseq (v u : ℕ → ℝ) :=
---      ∃ φ, IsExtraction φ ∧ v = u ∘ φ
+--    -- b es una subsucesión de a.
+--    def Subseq (b a : ℕ → ℝ) :=
+--      ∃ φ, IsExtraction φ ∧ b = a ∘ φ
 --
---    -- a es el límite de u.
---    def SeqLim (u : ℕ → ℝ) (a : ℝ) :=
---      ∀ ε > 0, ∃ k : ℕ, ∀ n ≥ k, |u n - a| < ε
+--    -- L es el límite de a.
+--    def SeqLim (a : ℕ → ℝ) (L : ℝ) :=
+--      ∀ ε > 0, ∃ k : ℕ, ∀ n ≥ k, |a n - L| < ε
 --
 -- El reto de esta semana consiste en demostrar en Lean 4 que toda
 -- subsucesión de una sucesión convergente converge al mismo
@@ -31,22 +31,22 @@
 -- teoría de Lean 4:
 --    import Mathlib.Data.Real.Basic
 --
---    variable {u v : ℕ → ℝ}
---    variable {a : ℝ}
+--    variable {a b : ℕ → ℝ}
+--    variable {L : ℝ}
 --
 --    def IsExtraction (φ : ℕ → ℕ):=
 --      StrictMono φ
 --
---    def Subseq (v u : ℕ → ℝ) :=
---      ∃ φ, IsExtraction φ ∧ v = u ∘ φ
+--    def Subseq (b a : ℕ → ℝ) :=
+--      ∃ φ, IsExtraction φ ∧ b = a ∘ φ
 --
---    def SeqLim (u : ℕ → ℝ) (a : ℝ) :=
---      ∀ ε > 0, ∃ k : ℕ, ∀ n ≥ k, |u n - a| < ε
+--    def SeqLim (a : ℕ → ℝ) (L : ℝ) :=
+--      ∀ ε > 0, ∃ k : ℕ, ∀ n ≥ k, |a n - L| < ε
 --
 --    example
---      (hv : Subseq v u)
---      (ha : SeqLim u a)
---      : SeqLim v a :=
+--      (hb : Subseq b a)
+--      (hL : SeqLim a L)
+--      : SeqLim b L :=
 --    by sorry
 -- ---------------------------------------------------------------
 
@@ -57,17 +57,17 @@
 -- entonces
 --    ∀ n, n ≤ φ(n)
 --
--- Por ser v una subsucesión de u, existe una función de
+-- Por ser b una subsucesión de a, existe una función de
 -- extracción φ tal que
---    v = u ∘ φ                                                (3)
+--    b = a ∘ φ                                                (3)
 --
 -- Tenemos que demostrar que para cada ε > 0, existe un k ∈ ℕ tal
 -- que
---     ∀ n ≥ k, |v(n) - a| < ε                                 (1)
+--     ∀ n ≥ k, |b(n) - L| < ε                                 (1)
 --
--- Puesto que a es el límite de u, , existe un k ∈ ℕ tal
+-- Puesto que L es el límite de a, , existe un k ∈ ℕ tal
 -- que
---     ∀ n ≥ k, |u(n) - a| < ε                                 (2)
+--     ∀ n ≥ k, |a(n) - L| < ε                                 (2)
 --
 -- Veamos que k verifica (1). Para ello, sea n ≥ k. Entonces,
 --    φ(n) ≥ k                                                 (4)
@@ -75,8 +75,8 @@
 --    φ(n) ≥ n    [por el Lema]
 --         ≥ k
 -- Luego,
---    |v(n) - a| = |(u ∘ φ )(n) - a|    [por (3)]
---               = |u(φ(n)) - a|
+--    |b(n) - L| = |(a ∘ φ )(n) - L|    [por (3)]
+--               = |a(φ(n)) - L|
 --               < ε                    [por (2) y (4)]
 
 -- Demostraciones con Lean4
@@ -87,101 +87,101 @@ module
 import Mathlib.Basic.Real.Basic
 public import RetosLean4.Defs -- SeqLim, IsExtraction, Subseq
 
-variable {u v : ℕ → ℝ}
-variable {a : ℝ}
+variable {a b : ℕ → ℝ}
+variable {L : ℝ}
 
 -- 1ª demostración
 -- ===============
 
 example
-  (hv : Subseq v u)
-  (ha : SeqLim u a)
-  : SeqLim v a :=
+  (hb : Subseq b a)
+  (hL : SeqLim a L)
+  : SeqLim b L :=
 by
-  obtain ⟨φ, hφ, hφ'⟩ := hv
+  obtain ⟨φ, hφ, hφ'⟩ := hb
   -- φ : ℕ → ℕ
   -- hφ : IsExtraction φ
-  -- hφ' : v = u ∘ φ
+  -- hφ' : b = a ∘ φ
   intros ε hε
   -- ε : ℝ
   -- hε : ε > 0
-  -- ⊢ ∃ k, ∀ n ≥ k, |v n - a| < ε
-  obtain ⟨k, hk⟩ := ha ε hε
+  -- ⊢ ∃ k, ∀ n ≥ k, |b n - L| < ε
+  obtain ⟨k, hk⟩ := hL ε hε
   -- k : ℕ
-  -- hk : ∀ n ≥ k, |u n - a| < ε
+  -- hk : ∀ n ≥ k, |a n - L| < ε
   use k
-  -- ⊢ ∀ n ≥ k, |v n - a| < ε
+  -- ⊢ ∀ n ≥ k, |b n - L| < ε
   intros n hn
   -- n : ℕ
   -- hn : n ≥ k
-  -- ⊢ |v n - a| < ε
+  -- ⊢ |b n - L| < ε
   have h1 : φ n ≥ k :=
     calc φ n
          ≥ n := StrictMono.le_apply hφ
        _ ≥ k := hn
-  calc |v n - a|
-       = |(u ∘ φ ) n  - a| := by rw [hφ']
-     _ = |u (φ n) - a|     := rfl
+  calc |b n - L|
+       = |(a ∘ φ ) n  - L| := by rw [hφ']
+     _ = |a (φ n) - L|     := rfl
      _ < ε                 := hk (φ n) h1
 
 -- 2ª demostración
 -- ===============
 
 example
-  (hv : Subseq v u)
-  (ha : SeqLim u a)
-  : SeqLim v a :=
+  (hb : Subseq b a)
+  (hL : SeqLim a L)
+  : SeqLim b L :=
 by
-  obtain ⟨φ, hφ, rfl⟩ := hv
+  obtain ⟨φ, hφ, rfl⟩ := hb
   -- φ : ℕ → ℕ
   -- hφ : IsExtraction φ
-  -- ⊢ SeqLim (u ∘ φ) a
+  -- ⊢ SeqLim (a ∘ φ) L
   intros ε hε
   -- ε : ℝ
   -- hε : ε > 0
-  -- ⊢ ∃ k, ∀ n ≥ k, |(u ∘ φ) n - a| < ε
-  obtain ⟨k, hk⟩ := ha ε hε
+  -- ⊢ ∃ k, ∀ n ≥ k, |(a ∘ φ) n - L| < ε
+  obtain ⟨k, hk⟩ := hL ε hε
   -- k : ℕ
-  -- hk : ∀ n ≥ k, |u n - a| < ε
+  -- hk : ∀ n ≥ k, |a n - L| < ε
   use k
-  -- ⊢ ∀ n ≥ k, |(u ∘ φ) n - a| < ε
+  -- ⊢ ∀ n ≥ k, |(a ∘ φ) n - L| < ε
   intros n hn
   -- n : ℕ
   -- hn : n ≥ k
-  -- ⊢ |(u ∘ φ) n - a| < ε
+  -- ⊢ |(a ∘ φ) n - L| < ε
   have h1 : φ n ≥ k :=
     calc φ n
          ≥ n := hφ.le_apply
        _ ≥ k := hn
-  calc |(u ∘ φ) n  - a|
-     _ = |u (φ n) - a|     := rfl
+  calc |(a ∘ φ) n  - L|
+     _ = |a (φ n) - L|     := rfl
      _ < ε                 := hk (φ n) h1
 
 -- 3ª demostración
 -- ===============
 
 example
-  (hv : Subseq v u)
-  (ha : SeqLim u a)
-  : SeqLim v a :=
+  (hb : Subseq b a)
+  (hL : SeqLim a L)
+  : SeqLim b L :=
 by
-  obtain ⟨φ, hφ, rfl⟩ := hv
+  obtain ⟨φ, hφ, rfl⟩ := hb
   -- φ : ℕ → ℕ
   -- hφ : IsExtraction φ
-  -- ⊢ SeqLim (u ∘ φ) a
+  -- ⊢ SeqLim (a ∘ φ) L
   intros ε hε
   -- ε : ℝ
   -- hε : ε > 0
-  -- ⊢ ∃ k, ∀ n ≥ k, |(u ∘ φ) n - a| < ε
-  obtain ⟨k, hk⟩ := ha ε hε
+  -- ⊢ ∃ k, ∀ n ≥ k, |(a ∘ φ) n - L| < ε
+  obtain ⟨k, hk⟩ := hL ε hε
   -- k : ℕ
-  -- hk : ∀ n ≥ k, |u n - a| < ε
+  -- hk : ∀ n ≥ k, |a n - L| < ε
   use k
-  -- ⊢ ∀ n ≥ k, |(u ∘ φ) n - a| < ε
+  -- ⊢ ∀ n ≥ k, |(a ∘ φ) n - L| < ε
   intros n hn
   -- n : ℕ
   -- hn : n ≥ k
-  -- ⊢ |(u ∘ φ) n - a| < ε
+  -- ⊢ |(a ∘ φ) n - L| < ε
   apply hk
   -- ⊢ φ n ≥ k
   apply le_trans hn
@@ -192,19 +192,19 @@ by
 -- ===============
 
 public theorem seqLim_of_subseq
-  (hv : Subseq v u)
-  (ha : SeqLim u a)
-  : SeqLim v a :=
+  (hb : Subseq b a)
+  (hL : SeqLim a L)
+  : SeqLim b L :=
 by
-  obtain ⟨φ, hφ, rfl⟩ := hv
+  obtain ⟨φ, hφ, rfl⟩ := hb
   -- φ : ℕ → ℕ
   -- hφ : IsExtraction φ
-  -- ⊢ SeqLim (u ∘ φ) a
+  -- ⊢ SeqLim (a ∘ φ) L
   intros ε hε
   -- ε : ℝ
   -- hε : ε > 0
-  -- ⊢ ∃ k, ∀ n ≥ k, |(u ∘ φ) n - a| < ε
-  obtain ⟨k, hk⟩ := ha ε hε
+  -- ⊢ ∃ k, ∀ n ≥ k, |(a ∘ φ) n - L| < ε
+  obtain ⟨k, hk⟩ := hL ε hε
   -- k : ℕ
-  -- hk : ∀ n ≥ k, |u n - a| < ε
+  -- hk : ∀ n ≥ k, |a n - L| < ε
   exact ⟨k, fun n hn ↦ hk (φ n) (le_trans hn hφ.le_apply)⟩
