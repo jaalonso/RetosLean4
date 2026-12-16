@@ -181,7 +181,6 @@ by
 -- Lemas usados
 -- ============
 
-/-
 -- #check (abs_add_le a b : |a + b| ≤ |a| + |b|)
 -- #check (abs_sub_comm a b : |a - b| = |b - a|)
 -- #check (add_halves a : a / 2 + a / 2 = a)
@@ -190,4 +189,3 @@ by
 -- #check (congrArg f : a = b → f a = f b)
 -- #check (half_pos : 0 < a → 0 < a / 2)
 -- #check (sub_add_sub_cancel a b c : (a - b) + (b - c) = a - c)
--/

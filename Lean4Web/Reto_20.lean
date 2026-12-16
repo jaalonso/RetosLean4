@@ -158,7 +158,6 @@ by
 -- Lemas usados
 -- ============
 
-/-
 -- #check (le_refl x : x ≤ x)
 -- #check (lt_irrefl x : ¬x < x)
 -- #check (neg_le_abs x : -x ≤ |x|)
@@ -168,4 +167,3 @@ by
 -- #check (sub_lt_sub_left : x < y → ∀ z, z - y < z - x)
 -- #check (sub_pos : 0 < x - y ↔ y < x)
 -- #check (sub_sub_self x y : x - (x - y) = y)
--/

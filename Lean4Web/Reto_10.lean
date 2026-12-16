@@ -47,7 +47,6 @@ def SeqLim (a : ℕ → ℝ) (L : ℝ) : Prop :=
 
 variable {a : ℕ → ℝ}
 variable {L : ℝ}
-open Filter Topology
 
 -- 1ª demostración
 -- ===============
@@ -164,41 +163,3 @@ by
   -- k : ℕ
   -- hk : ∀ n ≥ k, |a n - L| < |L| / 2
   refine ⟨k, fun _ _ => by grind⟩
-
--- Soluciones colaborativas
--- ========================
-
--- Solución SC1
--- ============
-
-example
-  (ha : SeqLim a L)
-  (hL : L ≠ 0)
-  : ∃ k, ∀ n ≥ k, |a n| ≥ |L| / 2 :=
-by
-  have h1 : Tendsto a atTop (𝓝 L) := by
-    rw [Metric.tendsto_atTop]
-    -- ⊢ ∀ ε > 0, ∃ N, ∀ n ≥ N, dist (a n) L < ε
-    intro ε hε
-    -- ε : ℝ
-    -- hε : ε > 0
-    -- ⊢ ∃ N, ∀ n ≥ N, dist (a n) L < ε
-    obtain ⟨k, hk⟩ := ha ε hε
-    -- k : ℕ
-    -- hk : ∀ n ≥ k, |a n - L| < ε
-    -- exact ⟨k, fun n hn => by simpa [Real.dist_eq] using hk n hn⟩
-    use k
-    -- ⊢ ∀ n ≥ k, dist (a n) L < ε
-    intro n hn
-    -- n : ℕ
-    -- hn : n ≥ k
-    -- ⊢ dist (a n) L < ε
-    simp [Real.dist_eq]
-    -- ⊢ |a n - L| < ε
-    exact hk n hn
-  have h2 : Tendsto (fun n => |a n|) atTop (𝓝 |L|) := h1.abs
-  have h3 : |L| / 2 < |L| := half_lt_self (abs_pos.mpr hL)
-  obtain ⟨k, hk⟩ := eventually_atTop.mp (h2.eventually (lt_mem_nhds h3))
-  -- k : ℕ
-  -- hk : ∀ (b : ℕ), k ≤ b → |L| / 2 < |a b|
-  exact ⟨k, fun n hn => (hk n hn).le⟩

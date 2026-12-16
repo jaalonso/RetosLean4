@@ -442,7 +442,6 @@ by
 -- Lemas usados
 -- ============
 
-/-
 -- #check (Nat.eq_of_le_of_lt_succ : n ≤ m → m < n + 1 → m = n)
 -- #check (abs_add_le x y : |x + y| ≤ |x| + |y|)
 -- #check (abs_nonneg x : 0 ≤ |x|)
@@ -454,4 +453,3 @@ by
 -- #check (le_of_lt : x < y → x ≤ y)
 -- #check (mem_range : m ∈ range n ↔ m < n)
 -- #check (single_le_sum : (∀ i ∈ s, 0 ≤ a i) → ∀ i : ℕ, i ∈ s → a i ≤ ∑ x ∈ s, a x)
--/

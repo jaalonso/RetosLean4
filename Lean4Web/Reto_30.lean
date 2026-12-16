@@ -88,6 +88,10 @@ def IsCauchy {X : Type*} [AddGroup X] [Lattice X] (a : ℕ → X) : Prop :=
 
 open Finset
 variable (a : ℕ → ℝ)
+variable (b c d : ℝ)
+variable (m n : ℕ)
+variable (s : Finset ℕ)
+variable (f : ℕ → ℝ)
 
 lemma cauchy_exists_bound_tail_terms
   (h : IsCauchy a)
@@ -152,10 +156,6 @@ by
 -- Lemas usados
 -- ============
 
--- variable (b c d : ℝ)
--- variable (m n : ℕ)
--- variable (s : Finset ℕ)
--- variable (f : ℕ → ℝ)
 -- #check (abs_add_le b c : |b + c| ≤ |b| + |c|)
 -- #check (abs_nonneg b : 0 ≤ |b|)
 -- #check (add_le_add_left : b ≤ c → ∀ d, b + d ≤ c + d)

@@ -102,7 +102,6 @@ exists_infinite_primes n
 -- Lemas usados
 -- ============
 
-/-
 -- #check (Nat.Prime.not_dvd_one : Nat.Prime n → ¬n ∣ 1)
 -- #check (Nat.dvd_add_iff_right : k ∣ m → (k ∣ n ↔ k ∣ m + n))
 -- #check (Nat.lt_add_of_pos_left : 0 < k → n < k + n)
@@ -115,21 +114,3 @@ exists_infinite_primes n
 -- #check (minFac_pos n : 0 < minFac n)
 -- #check (minFac_prime : n ≠ 1 → Nat.Prime (minFac n))
 -- #check (succ_lt_succ : n < m → n + 1 < m + 1)
--/
-
--- Soluciones colaborativas
--- ========================
-
-example (n : ℕ) : ∃ p, n ≤ p ∧ Nat.Prime p :=
-by
-  rcases Nat.eq_zero_or_pos n with rfl | hn
-  · -- ⊢ ∃ p, 0 ≤ p ∧ Nat.Prime p
-    exact ⟨2, Nat.zero_le _, Nat.prime_two⟩
-  · -- n : ℕ
-    -- hn : n > 0
-    -- ⊢ ∃ p, n ≤ p ∧ Nat.Prime p
-    obtain ⟨p, hp, hnp, -⟩ := Nat.exists_prime_lt_and_le_two_mul n hn.ne'
-    -- p : ℕ
-    -- hp : Nat.Prime p
-    -- hnp : n < p
-    exact ⟨p, hnp.le, hp⟩

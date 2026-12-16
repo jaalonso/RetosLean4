@@ -432,7 +432,6 @@ by
 -- Lemas usados
 -- ============
 
-/-
 variable (n m : ℕ)
 variable (x y z : ℝ)
 variable (f : ℝ → ℝ)
@@ -448,4 +447,3 @@ variable (s : Finset ℕ)
 -- #check (le_of_lt : x < y → x ≤ y)
 -- #check (mem_range : m ∈ range n ↔ m < n)
 -- #check (single_le_sum : (∀ i ∈ s, 0 ≤ a i) → ∀ i : ℕ, i ∈ s → a i ≤ ∑ x ∈ s, a x)
--/
