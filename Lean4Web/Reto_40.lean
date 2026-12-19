@@ -1,7 +1,7 @@
 -- Reto_40.lean
 -- La sucesión 1/n es de Cauchy, pero no es creciente ni decreciente.
 -- José A. Alonso Jiménez <https://jaalonso.github.io>
--- Sevilla, 13-noviembre-2026
+-- Sevilla, 21-diciembre-2026
 -- ---------------------------------------------------------------
 
 -- ---------------------------------------------------------------
