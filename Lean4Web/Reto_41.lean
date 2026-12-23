@@ -2,7 +2,7 @@
 -- Si una sucesión no tiene infinitos picos, entonces tiene
 --   una subsucesión creciente.
 -- José A. Alonso Jiménez <https://jaalonso.github.io>
--- Sevilla, 23-diciembre-2026
+-- Sevilla, 13-noviembre-2026
 -- ---------------------------------------------------------------
 
 -- ---------------------------------------------------------------
@@ -164,13 +164,15 @@ by
     intro n
     -- n : ℕ
     -- ⊢ k < σ n
-    induction' n with n hn
-    · -- ⊢ k < σ 0
+    induction n with
+    | zero =>
+      -- ⊢ k < σ 0
       calc k
            < k + 1           := by norm_num
          _ = ρ^[0] (k + 1)   := by norm_num
          _ = σ 0             := (σ_eq 0).symm
-    · -- hn : k < σ n
+    | succ n hn =>
+      -- hn : k < σ n
       -- ⊢ k < σ (n + 1)
       calc k
            < σ n             := hn
@@ -260,13 +262,15 @@ by
     intro n
     -- n : ℕ
     -- ⊢ k < σ n
-    induction' n with n hn
-    · -- ⊢ k < σ 0
+    induction n with
+    | zero =>
+      -- ⊢ k < σ 0
       calc k
            < k + 1           := by norm_num
          _ = ρ^[0] (k + 1)   := by norm_num
          _ = σ 0             := (σ_eq 0).symm
-    · -- hn : k < σ n
+    | succ n hn =>
+      -- hn : k < σ n
       -- ⊢ k < σ (n + 1)
       calc k
            < σ n             := hn
