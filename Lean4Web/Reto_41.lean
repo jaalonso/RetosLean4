@@ -2,7 +2,7 @@
 -- Si una sucesión no tiene infinitos picos, entonces tiene
 --   una subsucesión creciente.
 -- José A. Alonso Jiménez <https://jaalonso.github.io>
--- Sevilla, 13-noviembre-2026
+-- Sevilla, 23-diciembre-2026
 -- ---------------------------------------------------------------
 
 -- ---------------------------------------------------------------
