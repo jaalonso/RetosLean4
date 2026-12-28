@@ -126,7 +126,7 @@ example : sumaImpares n = n ^ 2 := by
     -- ⊢ sumaImpares 0 = 0 ^ 2
     calc sumaImpares 0
          = 0            := rfl
-       _ = 0 ^ 2        := (Nat.zero_mul 0).symm
+       _ = 0 ^ 2        := (zero_pow two_ne_zero).symm
   | succ m ih =>
     -- m : ℕ
     -- ih : sumaImpares m = m ^ 2
