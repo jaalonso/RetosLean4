@@ -6,6 +6,21 @@
 -- ---------------------------------------------------------------
 -- Demostrar que para todo n ∈ ℕ,
 --    1 + 2⁰ + 2¹ + … + 2ⁿ = 2ⁿ⁺¹
+--
+-- Para ello, completar la siguiente teoría en Lean 4, en la que
+-- (sumaPotenciasDeDosMasUno n) representa la suma
+-- 1 + 2⁰ + 2¹ + … + 2ⁿ
+--
+--    import Mathlib.Tactic
+--
+--    def sumaPotenciasDeDosMasUno : Nat → Nat
+--      | 0 => 2
+--      | n + 1 => sumaPotenciasDeDosMasUno n + 2 ^ (n + 1)
+--
+--    variable (n : Nat)
+--
+--    example : sumaPotenciasDeDosMasUno n = 2 ^ (n + 1) :=
+--    by sorry
 -- ---------------------------------------------------------------
 
 -- Demostración en lenguaje natural
