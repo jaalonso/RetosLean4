@@ -4,14 +4,6 @@
 -- ---------------------------------------------------------------
 
 -- ---------------------------------------------------------------
--- La suma de 1 más las potencias de dos desde 2⁰ hasta 2ⁿ es
---     1 + 2⁰ + 2¹ + … + 2ⁿ
--- y se puede definir por
---    sumaPotenciasDeDosMasUno(0)   = 2,
---    sumaPotenciasDeDosMasUno(n+1) = sumaPotenciasDeDosMasUno(n) + 2ⁿ⁺¹.
--- Por ejemplo,
---    sumaPotenciasDeDosMasUno(3) = 1 + 2⁰ + 2¹ + 2² + 2³ = 16.
---
 -- Demostrar que para todo n ∈ ℕ,
 --    1 + 2⁰ + 2¹ + … + 2ⁿ = 2ⁿ⁺¹
 -- ---------------------------------------------------------------
