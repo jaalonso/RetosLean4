@@ -1,0 +1,25 @@
+#+TITLE: Ejercicios de Inducción
+
+* Ejercicios de [[~/alonso/estudio/Calculemus2_es/src/][Calculemus2_es]]
+
+** Sobre los naturales
++ 46 04 2024/09/05 Suma_de_los_primeros_n_numeros_naturales.lean
++ 47 06 2024/09/10 Suma_de_los_primeros_cubos.lean
++ 48 08 2024/09/07 Suma_de_progresion_aritmetica.lean
++ 49 11 2024/09/09 Suma_de_progresion_geometrica.lean
++ 50 13 2020/01/30 Teorema_de_Nicomaco.lean
++       2025/01/03 Nicomachus’s theorem
++ 51 15 2024/09/12 Prueba_de_(1+p)^n_mayor_o_igual_que_1+np.lean
++ 52 18            El factorial con acumulador equivale al recursivo (en Preparando/Reto_46+a.lean)
++ 54 29 2024/08/29 Fibonacci.lean
+
+** Sobre listas
++ 55 22 2024/07/29 Pruebas_de_length_(repeat_x_n)_Ig_n.lean
++ 56 25 2024/08/07 Pruebas_de_length(xs_++_ys)_Ig_length_xs+length_ys.lean
++ 57 27 2024/07/31 Asociatividad de la concatenación de listas.
++ 58 29 2024/08/14 Pruebas_de_take_n_xs_++_drop_n_xs_Ig_xs.lean (en Preparando/Reto_47+a.lean)
++ 59 01 2024/08/19 Pruebas_de_equivalencia_de_definiciones_de_inversa.lean
+
+** Sobre árboles
++ 60 03 2024/08/26 Pruebas_de_que_la_funcion_espejo_de_los_arboles_binarios_es_involutiva.lean
++ 61 05 2024/08/28 Razonamiento_sobre_arboles_binarios_Aplanamiento_e_imagen_especular.lean
