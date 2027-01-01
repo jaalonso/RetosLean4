@@ -1,169 +1,152 @@
 -- Reto_46.lean
--- El factorial con acumulador es equivalente al recursivo.
+-- Pruebas de "0 + 1 + 2 + 3 + ··· + n = n(n + 1)/2"
 -- Sevilla, 4 de enero de 2027
--- ---------------------------------------------------------------
+-- ----------------------------------------------------------------
 
--- ---------------------------------------------------------------
--- La definición recursiva del factorial en Lean 4 es
---    def factR : Nat → Nat
---      | 0 => 1
---      | n + 1 => (n + 1) * factR n
---
--- La definición recursiva puede transformarse en una iterativa
--- mediante un acumulador como sigue
---    def factI' : Nat → Nat → Nat
---      | 0, x => x
---      | n + 1, x => factI' n ((n + 1) * x)
---
---    def factI (n : Nat) : Nat :=
---      factI' n 1
---
--- Demostrar que ambas definiciones son equivalentes; es decir,
--- que para todo n ∈ ℕ,
---    factI n = factR n
--- ---------------------------------------------------------------
+-- ----------------------------------------------------------------
+-- Demostrar que la suma de los números naturales
+--    0 + 1 + 2 + 3 + ··· + n
+-- es n(n + 1)/2
+-- ----------------------------------------------------------------
 
 -- Demostración en lenguaje natural
 -- ================================
 
--- Se demuestra a partir de un lema auxiliar que afirma que
---    ∀ n, ∀ x, factI' n x = x * factR n
--- En efecto, sea n ∈ ℕ, entonces
---    factI n = factI' n 1   [por def. de factI]
---            = 1 * factR n  [por el lema con x = 1]
---            = factR n      [por álgebra]
+-- Sea
+--    s(n) = 0 + 1 + 2 + 3 + ··· + n
+-- Tenemos que demostrar que
+--    s(n) = n(n + 1)/2
+-- o, equivalentemente que
+--    2s(n) = n(n + 1)
+-- Lo haremos por inducción sobre n.
 --
--- El lema se demuestra por inducción sobre n.
+-- Caso base: Sea n = 0. Entonces,
+--    2s(n) = 2s(0)
+--          = 2·0
+--          = 0
+--          = 0.(0 + 1)
+--          = n.(n + 1)
 --
--- Base de la inducción: Hay que demostrar que
---    ∀ x, factI' 0 x = x * factR 0
--- Sea x ∈ ℕ, entonces
---    factI' 0 x = x            [por def. de factI']
---               = x * 1        [por álgebra]
---               = x * factR 0  [por def. de factR]
---
--- Paso de inducción: Supongamos que se cumple para m; es decir,
--- se tiene la hipótesis de inducción
---    ∀ x, factI' m x = x * factR m                           (HI)
--- y se tiene que demostrar que
---    ∀ x, factI' (m + 1) x = x * factR (m + 1)
--- Para ello, sea x ∈ ℕ. Entonces,
---    factI' (m + 1) x
---    = factI' m ((m + 1) * x)   [por def. de factI']
---    = ((m + 1) * x) * factR m  [por HI]
---    = x * ((m + 1) * factR m)  [por álgebra]
---    = x * factR (m + 1)        [por def. de factR]
+-- Paso de indución: Sea n = m+1 y supongamos la hipótesis de inducción
+-- (HI)
+--    2s(m) = m(m+1)
+-- Entonces,
+--    2s(n) = 2s(m+1)
+--          = 2(s(m) + (m+1))
+--          = 2s(m) + 2(m+1)
+--          = m(m + 1) + 2(m + 1)    [por HI]
+--          = (m + 2)(m + 1)
+--          = (m + 1)(m + 2)
+--          = n(n+1)
 
--- Demostraciones en Lean 4
+-- Demostraciones con Lean4
 -- ========================
 
+module
+
+-- import Mathlib.Data.Nat.Defs
 import Mathlib.Tactic
 
-def factR : Nat → Nat
-  | 0 => 1
-  | n + 1 => (n + 1) * factR n
+open Nat
 
-def factI' : Nat → Nat → Nat
-  | 0, x => x
-  | n + 1, x => factI' n ((n + 1) * x)
+variable (n : ℕ)
 
-def factI (n : Nat) : Nat :=
-  factI' n 1
+set_option pp.fieldNotation false
 
--- 1ª demostración del lema
--- ========================
+def suma : ℕ → ℕ
+  | 0      => 0
+  | succ n => suma n + (n+1)
 
-example
-  (n x : Nat)
-  : factI' n x = x * factR n :=
+@[simp]
+lemma suma_zero : suma 0 = 0 := rfl
+
+@[simp]
+lemma suma_succ : suma (n + 1) = suma n + (n+1) := rfl
+
+-- 1ª demostración
+-- ===============
+
+example :
+  2 * suma n = n * (n + 1) :=
 by
-  induction n generalizing x with
+  induction n with
   | zero =>
-    -- x : ℕ
-    -- ⊢ factI' 0 x = x * factR 0
-    grind [factI', factR]
-  | succ m HI =>
-    -- m : ℕ
-    -- HI : ∀ (x : ℕ), factI' m x = x * factR m
-    -- x : ℕ
-    -- ⊢ factI' (m + 1) x = x * factR (m + 1)
-    grind [factI', factR]
+    -- ⊢ 2 * suma 0 = 0 * (0 + 1)
+    calc 2 * suma 0
+         = 2 * 0       := congrArg (2 * .) suma_zero
+       _ = 0           := mul_zero 2
+       _ = 0 * (0 + 1) := zero_mul (0 + 1)
+  | succ n HI =>
+    -- n : ℕ
+    -- HI : 2 * suma n = n * (n + 1)
+    -- ⊢ 2 * suma (n + 1) = (n + 1) * (n + 1 + 1)
+    calc 2 * suma (n + 1)
+         = 2 * (suma n + (n + 1))    := congrArg (2 * .) (suma_succ n)
+       _ = 2 * suma n + 2 * (n + 1)  := mul_add 2 (suma n) (n + 1)
+       _ = n * (n + 1) + 2 * (n + 1) := congrArg (. + 2 * (n + 1)) HI
+       _ = (n + 2) * (n + 1)         := (add_mul n 2 (n + 1)).symm
+       _ = (n + 1) * (n + 2)         := mul_comm (n + 2) (n + 1)
 
--- 2ª demostración del lema
--- ========================
+-- 2ª demostración
+-- ===============
 
-example
-  (n x : Nat)
-  : factI' n x = x * factR n :=
+example :
+  2 * suma n = n * (n + 1) :=
 by
-  induction n generalizing x <;> grind [factI', factR]
-
--- 3ª demostración del lema
--- ========================
-
-example
-  (n x : Nat)
-  : factI' n x = x * factR n :=
-by
-  induction n generalizing x with
+  induction n with
   | zero =>
-    -- x : ℕ
-    -- ⊢ factI' 0 x = x * factR 0
-    simp [factI', factR]
-  | succ m HI =>
-    -- m : ℕ
-    -- HI : ∀ (x : ℕ), factI' m x = x * factR m
-    -- x : ℕ
-    -- ⊢ factI' (m + 1) x = x * factR (m + 1)
-    calc factI' (m + 1) x
-         = factI' m ((m + 1) * x)   := rfl
-       _ = ((m + 1) * x) * factR m  := HI ((m + 1) * x)
-       _ = x * ((m + 1) * factR m)  := by ring
-       _ = x * factR (m + 1)        := rfl
+    -- ⊢ 2 * suma 0 = 0 * (0 + 1)
+    calc 2 * suma 0
+         = 2 * 0       := rfl
+       _ = 0           := rfl
+       _ = 0 * (0 + 1) := rfl
+  | succ n HI =>
+    -- n : ℕ
+    -- HI : 2 * suma n = n * (n + 1)
+    -- ⊢ 2 * suma (n + 1) = (n + 1) * (n + 1 + 1)
+    calc 2 * suma (n + 1)
+         = 2 * (suma n + (n + 1))    := rfl
+       _ = 2 * suma n + 2 * (n + 1)  := by ring
+       _ = n * (n + 1) + 2 * (n + 1) := by simp [HI]
+       _ = (n + 2) * (n + 1)         := by ring
+       _ = (n + 1) * (n + 2)         := by ring
 
--- 4ª demostración del lema
--- ========================
+-- 3ª demostración
+-- ===============
 
-lemma aux
-  (n x : Nat)
-  : factI' n x = x * factR n :=
+example :
+  2 * suma n = n * (n + 1) :=
 by
-  induction n generalizing x with
+  induction n with
   | zero =>
-    -- x : ℕ
-    -- ⊢ factI' 0 x = x * factR 0
-    calc factI' 0 x
-         = x           := rfl
-       _ = x * factR 0 := (mul_one x).symm
-  | succ m HI =>
-    -- m : ℕ
-    -- HI : ∀ (x : ℕ), factI' m x = x * factR m
-    -- x : ℕ
-    -- ⊢ factI' (m + 1) x = x * factR (m + 1)
-    calc factI' (m + 1) x
-         = factI' m ((m + 1) * x)   := rfl
-       _ = ((m + 1) * x) * factR m  := HI ((m + 1) * x)
-       _ = (x * (m + 1)) * factR m  := congrArg (· * factR m) (mul_comm (m + 1) x)
-       _ = x * ((m + 1) * factR m)  := mul_assoc x (m + 1) (factR m)
-       _ = x * factR (m + 1)        := rfl
+    -- ⊢ 2 * suma 0 = 0 * (0 + 1)
+    rfl
+  | succ n HI =>
+    -- n : ℕ
+    -- HI : 2 * suma n = n * (n + 1)
+    -- ⊢ 2 * suma (n + 1) = (n + 1) * (n + 1 + 1)
+    calc 2 * suma (n + 1)
+         = 2 * (suma n + (n + 1))    := rfl
+       _ = 2 * suma n + 2 * (n + 1)  := by ring
+       _ = n * (n + 1) + 2 * (n + 1) := by simp [HI]
+       _ = (n + 1) * (n + 2)         := by ring
 
--- 1ª demostración de la equivalencia
--- ==================================
+-- 4ª demostración
+-- ===============
 
-example
-  (n : Nat)
-  : factI n = factR n :=
+example :
+  2 * suma n = n * (n + 1) :=
 by
-  simp [factI, aux]
+  induction n with
+  | zero => rfl
+  | succ n HI => unfold suma ; linarith [HI]
 
--- 2ª demostración de la equivalencia
--- ==================================
+-- Lemas usados
+-- ============
 
-example
-  (n : Nat)
-  : factI n = factR n :=
-by
-  calc factI n
-       = factI' n 1   := rfl
-     _ = 1 * factR n  := aux n 1
-     _ = factR n      := one_mul (factR n)
+-- variable (a b c : ℕ)
+-- #check (add_mul a b c : (a + b) * c = a * c + b * c)
+-- #check (mul_add a b c : a * (b + c) = a * b + a * c)
+-- #check (mul_comm a b : a * b = b * a)
+-- #check (mul_zero a : a * 0 = 0)
+-- #check (zero_mul a : 0 * a = 0)
